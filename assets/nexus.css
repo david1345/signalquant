@@ -125,3 +125,24 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
  .btn{width:auto}
  .steps{grid-template-columns:minmax(0,1fr)}
 }
+/* 2026-12-21 intro redesign (index only; every class starts with ix-) */
+.ix-hero{padding:48px 0 18px;gap:16px}
+.ix-one{font-size:18px;max-width:none}
+.ix-kpis{margin-top:4px}
+a.ix-lnk{color:inherit;text-decoration:none;transition:border-color .15s,background .15s}
+a.ix-lnk:hover,a.ix-lnk:focus-visible{border-color:var(--acc2);background:#131F36}
+.ix-lnk .v{font-size:22px}
+.ix-go{color:var(--acc);font-size:13px;margin-top:auto;padding-top:6px}
+.ix-basis{margin:0}
+.ix-entry{padding-top:6px}
+.ix-cards .card{gap:8px}
+.ix-cards h3{font-size:17px;line-height:1.3;margin:0}
+.ix-cards .big{font-size:30px;line-height:1.15}
+
+@media (max-width:640px){
+ .ix-hero{padding:28px 0 10px}
+ .ix-one{font-size:16px}
+ .ix-hero .ctl .btn{flex:1 1 100%}
+ .ix-lnk .v{font-size:19px}
+ .ix-cards .big{font-size:26px}
+}

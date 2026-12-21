@@ -8,7 +8,7 @@ import os, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "site")
-V = "20261217h"     # asset version for cache busting
+V = "20261221a"     # asset version for cache busting (2026-12-21 intro redesign)
 SITE = "https://signalquant.app"
 GA_ID = "G-T0TSWWYP2H"
 GA_TAG = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>'
@@ -18,8 +18,12 @@ GA_TAG = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_I
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600'
          '&amp;family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">')
 LOGO = ('<a class="logo" href="index.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 26 26"><path d="M3 21 L9 9 L14 16 L19 5 L23 12"></path></svg>SignalQuant</a>')
-LOGIN_DLG = ('<dialog id="login-dlg"><h3>Sign-in is coming</h3><p class="mut" style="margin:10px 0 18px">During the public preview every page is open. '
+SHOW_SIGNIN = False   # 2026-12-21 David: Sign in button + sign-in dialog hidden during the public preview; set True to bring both back
+_LOGIN_DLG = ('<dialog id="login-dlg"><h3>Sign-in is coming</h3><p class="mut" style="margin:10px 0 18px">During the public preview every page is open. '
              'Accounts and sign-in will be added later.</p><form method="dialog"><button class="btn sm">Close</button></form></dialog>')
+LOGIN_DLG = _LOGIN_DLG if SHOW_SIGNIN else ""
+LOGIN_BTN = '<button class="btn login" data-login>Sign in</button>' if SHOW_SIGNIN else ""
+
 FOOT = ('<footer class="f"><span>SignalQuant · public preview · paper and simulated results are not live results. Research log, not financial advice; nothing here is an offer or a recommendation to trade.</span>'
         '<span>Leveraged futures can lose more than the margin posted. All times are UTC. Table days are UTC dates.</span></footer>')
 NAV = [("DECIDE", [("overview", "Overview"), ("portfolio", "Portfolio Lab"), ("engines", "Engines"), ("market", "Market Radar")]),
@@ -49,7 +53,7 @@ def console(page, title, desc, body):
         f'<a href="{k}.html"{" aria-current=page" if k == page else ""}>{n}</a>' for k, n in items) for g, items in NAV)
     return (head(f"SignalQuant — {title}", desc, f"{SITE}/{page}.html") + f'<body data-page="{page_js(page)}"><header class="top"><div class="top-in">{LOGO}'
             '<div class="pills"><span id="pills" class="pills"><span class="pill">Loading…</span></span>'
-            '<button class="btn login" data-login>Sign in</button></div></div></header>'
+            f'{LOGIN_BTN}</div></div></header>'
             f'<div class="shell"><nav class="side" aria-label="Console">{side}</nav><main class="c">{body}</main></div>{FOOT}{LOGIN_DLG}</body></html>')
 
 
@@ -71,67 +75,28 @@ PAGES["index"] = head("SignalQuant — Many engines, one portfolio",
                       "SignalQuant runs dozens of crypto futures engines on paper, judges each by how it makes money, and forward-tests a fixed four-account portfolio.",
                       SITE + "/") + """
 <body data-page="intro"><header class="top"><div class="top-in">""" + LOGO + """
-<nav class="pubnav" aria-label="Site"><a href="#what">What it does</a><a href="#accounts">Portfolio</a><a href="engines.html">Engines</a><a href="methodology.html">Methodology</a>
-<a class="btn sm" href="overview.html">Open console</a><button class="btn login" data-login>Sign in</button></nav></div></header>
+<nav class="pubnav" aria-label="Site"><a href="portfolio.html" data-ga="click_portfolio" data-ga-loc="nav">Portfolio</a><a href="engines.html" data-ga="click_engines" data-ga-loc="nav">Engines</a><a href="risk.html" data-ga="click_risk" data-ga-loc="nav">Risk</a><a href="market.html" data-ga="click_market" data-ga-loc="nav">Market Radar</a><a href="research.html" data-ga="click_research" data-ga-loc="nav">Research Lab</a><a href="methodology.html" data-ga="click_methodology" data-ga-loc="nav">Methodology</a>
+<a class="btn sm" href="overview.html" data-ga="click_console" data-ga-loc="header">Open console</a>""" + LOGIN_BTN + """</nav></div></header>
 <div class="wrap">
-<section class="hero">
+<section class="hero ix-hero">
 <span class="eyebrow">CRYPTO FUTURES · MULTI-ENGINE RESEARCH · BYBIT</span>
 <h1>Many engines.<br>One portfolio.<br>No chasing.</h1>
-<p class="lead" style="font-size:18px">SignalQuant runs every futures engine on paper, judges each one by <em>how</em> it makes money rather than last week's return,
-and forward-tests a fixed four-account portfolio before any of it trades real money.</p>
-<div class="ctl"><a class="btn pri" href="portfolio.html">Open the portfolio test</a><a class="btn" href="overview.html">Open console</a></div>
-<p class="small"><span class="tag ok">live data</span> <span class="mut">the numbers below refresh every 5 minutes; the analysis sections further down are dated and fixed. Updated <span data-b="updated">—</span> UTC.</span></p><div class="grid" style="margin-top:4px">
-<div class="kpi"><span class="l">Composition A now</span><span class="v" data-b="port-a">—</span><span class="small mut">paper · day <span data-b="day-n">—</span> · not a ranking · since <span data-b="fwd-start">—</span> · $4,000 start</span></div>
-<div class="kpi"><span class="l">Paper engines running</span><span class="v" data-b="paper-run">—</span><span class="small mut">running, out of ledgers on file</span></div>
-<div class="kpi"><span class="l">Live accounts running</span><span class="v" data-b="live-run">—</span><span class="small mut">the four-account portfolio itself is paper-only</span></div>
-<div class="kpi"><span class="l">Classified engines</span><span class="v" data-b="fam-n">—</span><span class="small mut">an exit family is assigned; the rest stay unclassified</span></div>
+<p class="lead ix-one">Dozens of futures engines on paper, judged by <em>how</em> they make money, not by last week's return.</p>
+<div class="ctl"><a class="btn pri" href="portfolio.html" data-ga="click_portfolio" data-ga-loc="hero">See the 4-account test</a><a class="btn" href="engines.html" data-ga="click_engines" data-ga-loc="hero"><span>Compare <span data-b="eng-n">—</span> engines</span></a></div>
+<p class="small"><span class="tag ok">live data</span> <span class="mut">every 5 min · updated <span data-b="updated">—</span> UTC</span></p>
+<div class="grid ix-kpis">
+<a class="kpi ix-lnk" href="portfolio.html" data-ga="click_portfolio" data-ga-loc="kpi_composition_a"><span class="l">Composition A now</span><span class="v" data-b="port-a">—</span><span class="small mut">paper · day <span data-b="day-n">—</span> · not a ranking · since <span data-b="fwd-start">—</span> · $4,000 start</span><span class="ix-go">Portfolio Lab →</span></a>
+<a class="kpi ix-lnk" href="portfolio.html" data-ga="click_portfolio" data-ga-loc="kpi_rotation"><span class="l">Rotation rules that lost</span><span class="v">11 of 12</span><span class="small mut">swapping into the last 1–14 days' top engines · measured 12/07 · so compositions stay fixed</span><span class="ix-go">Portfolio Lab →</span></a>
+<a class="kpi ix-lnk" href="engines.html" data-ga="click_engines" data-ga-loc="kpi_long_short"><span class="l">Closed at +1,000% ROE or more</span><span class="v">63 long · 4 short</span><span class="small mut">23,087 paper positions · measured 12/07</span><span class="ix-go">Engines →</span></a>
 </div>
+<p class="small mut ix-basis">How these are counted: <a href="methodology.html" data-ga="click_methodology" data-ga-loc="kpi_basis">Methodology</a></p>
 </section>
 
-<section class="sec" id="what">
-<h2>What SignalQuant does</h2>
-<div class="steps">
-<div class="step"><b>1 · RUN</b><span>Runs dozens of automated futures engines at the same time, each with its own $1,000 paper account.</span></div>
-<div class="step"><b>2 · RECORD</b><span>Keeps every trade of every engine in a ledger you can open: entry, exit, reason, fees.</span></div>
-<div class="step"><b>3 · CLASSIFY</b><span>Groups engines by how they earn — how they exit, how often they trade, how big their wins are.</span></div>
-<div class="step"><b>4 · ASSIGN</b><span>Places a few proven engines into a fixed four-account portfolio and leaves it alone for four weeks.</span></div>
-<div class="step"><b>5 · VERIFY</b><span>When an account trades live, checks it trade by trade against its paper engine and lists every gap.</span></div>
-</div>
-<p class="mut small">Open the <a href="overview.html">console overview</a> to see the engines, the portfolio test and what needs attention right now.</p>
-</section>
-
-<section class="sec">
-<h2>Long and short are not mirror images</h2><p class="small"><span class="tag">analysis · measured 12/07 · fixed</span></p>
-<div class="grid2">
-<div class="card"><span class="mut small">Positions closed at +1,000% ROE or more</span><div class="big">63 <span class="mut" style="font-size:18px">long</span> vs 4 <span class="mut" style="font-size:18px">short</span></div>
-<p class="mut small">This card alone uses +1,000%. Everywhere else a "big win" is +500% ROE or more.</p></div>
-<div class="card"><span class="mut small">Win rate</span><div class="big">30% <span class="mut" style="font-size:18px">long</span> vs 35% <span class="mut" style="font-size:18px">short</span></div>
-<p class="mut small">Longs win less often but far bigger; shorts win more often but small. Accounts 1 and 2 are both longs for that reason: the portfolio keeps two wide-stop long rides, from different signals, so those rare large runs are not missed.</p></div>
-</div>
-<div class="grid2">
-<div class="card"><h3>Long</h3><p class="mut">Rare, very large wins. Needs wide stops and long holds.</p></div>
-<div class="card"><h3>Short</h3><p class="mut">Frequent, small wins. Needs tight stops and a fast harvest.</p></div>
-</div>
-<p class="mut small">Basis: 23,087 paper positions of 36 engines that ran in Oct–Dec 2026, measured 12/07. ROE = position P&amp;L ÷ its margin, so leverage is included.
-Fees and realistic stop fills are booked. Funding is not booked on paper, and adding it is not scheduled. Partial closes of one entry count as one position. <a href="methodology.html#numbers">How the numbers are counted</a></p>
-</section>
-
-<section class="sec">
-<h2>What we learned running dozens of engines at once</h2><p class="small"><span class="tag">analysis · measured 12/07 · fixed</span></p>
-<div class="grid">
-<div class="card"><div class="big">11 of 12</div><h3>Rotating into recent winners loses</h3><p class="mut">Swapping into the top engines of the last 1, 3, 7 or 14 days lost in 11 of 12 rotation rules (measured 12/07). By the time an engine tops the board, its big move has passed. Compositions here stay fixed for four weeks.</p></div>
-<div class="card"><div class="big">3–14 / day</div><h3>The best engines traded less</h3><p class="mut">On 12/07 the top balances entered 3 to 14 positions a day, and all seven engines above 20 entries a day were in the red. That was one snapshot; the <a href="engines.html">engine table</a> shows today's entries a day next to every result, exceptions included.</p></div>
-<div class="card"><div class="big">Engine-in-the-loop</div><h3>No rule ships on a ledger replay</h3><p class="mut">Deleting trades from a ledger ignores the slot each one frees. Every rule change is re-simulated with the engine's own code running, so later entries and exits cascade as they would live.</p></div>
-</div>
-</section>
-
-<section class="sec">
-<h2>From idea to live account</h2>
-<div class="steps">
-<div class="step"><b>01 · RESEARCH</b><span>Re-simulate the change with the engine's code on historical bars. Copies, never edits to a running engine.</span></div>
-<div class="step"><b>02 · PAPER</b><span>Every engine and copy trades live prices on paper from $1,000, with a ledger you can audit.</span></div>
-<div class="step"><b>03 · PORTFOLIO</b><span>Four accounts, four payoff shapes. Reviewed every four weeks, one change at most.</span></div>
-<div class="step"><b>04 · LIVE</b><span>Planned: each live account copies its paper engine exactly — entries, adds, stop price, exits, brakes. <span class="warn">One earlier live account still runs outside this portfolio; no live money follows the four-account test yet.</span></span></div>
+<section class="sec ix-entry" aria-label="Start here">
+<div class="grid ix-cards">
+<a class="card ix-lnk" href="portfolio.html" data-ga="click_portfolio" data-ga-loc="card_portfolio"><span class="eyebrow">PORTFOLIO LAB</span><h3>Can a fixed four-account mix beat chasing the leaderboard?</h3><div class="big" data-b="port-n">—</div><span class="small mut">compositions on paper, left fixed since <span data-b="fwd-start">—</span> UTC</span><span class="ix-go">Open the Portfolio Lab →</span></a>
+<a class="card ix-lnk" href="engines.html" data-ga="click_engines" data-ga-loc="card_engines"><span class="eyebrow">ENGINES</span><h3>Which engines earn from a few very large wins?</h3><div class="big" data-b="big-n">—</div><span class="small mut">positions closed at +500% ROE or more, in <span data-b="big-eng">—</span> of <span data-b="eng-n">—</span> paper engines since each started</span><span class="ix-go">Compare the engines →</span></a>
+<a class="card ix-lnk" href="risk.html" data-ga="click_risk" data-ga-loc="card_risk"><span class="eyebrow">RISK &amp; BRAKES</span><h3>Which engines are cutting their size right now?</h3><div class="big" data-b="brk-n">—</div><span class="small mut">running engines on a size brake, <span data-b="floor-n">—</span> on the $20 floor · as of <span data-b="updated">—</span> UTC</span><span class="ix-go">See Risk &amp; Brakes →</span></a>
 </div>
 </section>
 
@@ -152,7 +117,7 @@ Fees and realistic stop fills are booked. Funding is not booked on paper, and ad
 <li><b>E · long/short ×4</b> — four two-sided engines: winfollow ls6, claude ATR F, regime and claude srx.</li>
 </ul>
 <p class="mut small">Each card = realized + unrealized P&amp;L of that account since the start, on $1,000. The Portfolio Lab shows realized and unrealized separately and sums the four accounts.</p>
-<p><a href="portfolio.html">See all five compositions in the Portfolio Lab →</a></p>
+<p><a href="portfolio.html" data-ga="click_portfolio" data-ga-loc="accounts">See all five compositions in the Portfolio Lab →</a></p>
 </section>
 
 <section class="sec">
@@ -161,7 +126,54 @@ Fees and realistic stop fills are booked. Funding is not booked on paper, and ad
 <div class="card" id="fam"><div class="empty">Loading…</div></div>
 <p class="mut small">A count of big wins and a balance answer different questions. The balance also includes the losses in between and the size of each entry.</p>
 <p class="mut small">The family is the engine's exit rule <em>today</em>. Balances and big wins include results earned under earlier exits — family E switched to the 3R trail on 12/14, so its numbers are not 3R results yet. A row opens that family's engines.</p>
-<p><a href="engines.html">Browse all engines →</a></p>
+<p><a href="engines.html" data-ga="click_engines" data-ga-loc="families">Browse all engines →</a></p>
+</section>
+
+<section class="sec" id="what">
+<h2>What SignalQuant does</h2>
+<div class="steps">
+<div class="step"><b>1 · RUN</b><span>Runs dozens of automated futures engines at the same time, each with its own $1,000 paper account.</span></div>
+<div class="step"><b>2 · RECORD</b><span>Keeps every trade of every engine in a ledger you can open: entry, exit, reason, fees.</span></div>
+<div class="step"><b>3 · CLASSIFY</b><span>Groups engines by how they earn — how they exit, how often they trade, how big their wins are.</span></div>
+<div class="step"><b>4 · ASSIGN</b><span>Places a few proven engines into a fixed four-account portfolio and leaves it alone for four weeks.</span></div>
+<div class="step"><b>5 · VERIFY</b><span>When an account trades live, checks it trade by trade against its paper engine and lists every gap.</span></div>
+</div>
+<p class="mut small">Open the <a href="overview.html" data-ga="click_console" data-ga-loc="what_it_does">console overview</a> to see the engines, the portfolio test and what needs attention right now.</p>
+</section>
+
+<section class="sec">
+<h2>From idea to live account</h2>
+<div class="steps">
+<div class="step"><b>01 · RESEARCH</b><span>Re-simulate the change with the engine's code on historical bars. Copies, never edits to a running engine.</span></div>
+<div class="step"><b>02 · PAPER</b><span>Every engine and copy trades live prices on paper from $1,000, with a ledger you can audit.</span></div>
+<div class="step"><b>03 · PORTFOLIO</b><span>Four accounts, four payoff shapes. Reviewed every four weeks, one change at most.</span></div>
+<div class="step"><b>04 · LIVE</b><span>Planned: each live account copies its paper engine exactly — entries, adds, stop price, exits, brakes. <span class="warn">One earlier live account still runs outside this portfolio; no live money follows the four-account test yet.</span></span></div>
+</div>
+</section>
+
+<section class="sec">
+<h2>Long and short are not mirror images</h2><p class="small"><span class="tag">analysis · measured 12/07 · fixed</span></p>
+<div class="grid2">
+<div class="card"><span class="mut small">Positions closed at +1,000% ROE or more</span><div class="big">63 <span class="mut" style="font-size:18px">long</span> vs 4 <span class="mut" style="font-size:18px">short</span></div>
+<p class="mut small">This card alone uses +1,000%. Everywhere else a "big win" is +500% ROE or more.</p></div>
+<div class="card"><span class="mut small">Win rate</span><div class="big">30% <span class="mut" style="font-size:18px">long</span> vs 35% <span class="mut" style="font-size:18px">short</span></div>
+<p class="mut small">Longs win less often but far bigger; shorts win more often but small. Accounts 1 and 2 are both longs for that reason: the portfolio keeps two wide-stop long rides, from different signals, so those rare large runs are not missed.</p></div>
+</div>
+<div class="grid2">
+<div class="card"><h3>Long</h3><p class="mut">Rare, very large wins. Needs wide stops and long holds.</p></div>
+<div class="card"><h3>Short</h3><p class="mut">Frequent, small wins. Needs tight stops and a fast harvest.</p></div>
+</div>
+<p class="mut small">Basis: 23,087 paper positions of 36 engines that ran in Oct–Dec 2026, measured 12/07. ROE = position P&amp;L ÷ its margin, so leverage is included.
+Fees and realistic stop fills are booked. Funding is not booked on paper, and adding it is not scheduled. Partial closes of one entry count as one position. <a href="methodology.html#numbers" data-ga="click_methodology" data-ga-loc="long_short">How the numbers are counted</a></p>
+</section>
+
+<section class="sec">
+<h2>What we learned running dozens of engines at once</h2><p class="small"><span class="tag">analysis · measured 12/07 · fixed</span></p>
+<div class="grid">
+<div class="card"><div class="big">11 of 12</div><h3>Rotating into recent winners loses</h3><p class="mut">Swapping into the top engines of the last 1, 3, 7 or 14 days lost in 11 of 12 rotation rules (measured 12/07). By the time an engine tops the board, its big move has passed. Compositions here stay fixed for four weeks.</p></div>
+<div class="card"><div class="big">3–14 / day</div><h3>The best engines traded less</h3><p class="mut">On 12/07 the top balances entered 3 to 14 positions a day, and all seven engines above 20 entries a day were in the red. That was one snapshot; the <a href="engines.html">engine table</a> shows today's entries a day next to every result, exceptions included.</p></div>
+<div class="card"><div class="big">Engine-in-the-loop</div><h3>No rule ships on a ledger replay</h3><p class="mut">Deleting trades from a ledger ignores the slot each one frees. Every rule change is re-simulated with the engine's own code running, so later entries and exits cascade as they would live.</p></div>
+</div>
 </section>
 
 <section class="sec">
@@ -173,9 +185,9 @@ Fees and realistic stop fills are booked. Funding is not booked on paper, and ad
 <li>Big wins are counted as the way these engines earn, not removed from the results.</li>
 <li>All times are UTC. A day on the tables is a UTC date (00:00–24:00 UTC).</li></ul></div>
 <p style="font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;margin-top:10px">Judge the portfolio, not the engine of the week.</p>
-<div class="ctl"><a class="btn pri" href="overview.html">Open the console</a></div>
+<div class="ctl"><a class="btn pri" href="overview.html" data-ga="click_console" data-ga-loc="bottom">Open the console</a></div>
 </section>
-</div>""" + FOOT + LOGIN_DLG + "</body></html>"
+</div>""" + FOOT + LOGIN_DLG + """<script>/* 2026-12-21: GA4 click events of the intro (event = data-ga, location = data-ga-loc) */document.addEventListener("click",function(e){var a=e.target.closest("[data-ga]");if(!a||typeof gtag!=="function")return;gtag("event",a.getAttribute("data-ga"),{location:a.getAttribute("data-ga-loc")||"",link_url:a.getAttribute("href")||"",transport_type:"beacon"});});</script></body></html>"""
 
 # ------------------------------------------------------------------ overview
 PAGES["overview"] = console("overview", "Overview", "Paper engines, the portfolio forward test and what needs attention now.",

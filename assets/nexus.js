@@ -126,6 +126,10 @@
         "paper-run": s.paper_running + " of " + s.paper_total, "live-run": s.live_running + " of " + s.live_total,
         "updated": hm(s.generated_wpg), "fwd-start": hm(P.start_wpg), "fam-n": paper.filter((e) => e.family !== "-").length,
         "port-a": Aport ? usd(Aport.value) : "—", "day-n": String(days),
+        /* 2026-12-21 intro redesign: hero button count + entry cards (same numbers as prerender.py) */
+        "eng-n": String(s.paper_total), "port-n": String((P.ports || []).length || "—"),
+        "big-n": paper.reduce((a, e) => a + (e.big_wins || 0), 0).toLocaleString("en-US"), "big-eng": String(paper.filter((e) => e.big_wins > 0).length),
+        "brk-n": String(s.brakes), "floor-n": String(s.floor),
       });
       famTable(E.engines, $("#fam"));
       const A = (P.ports || [])[0];

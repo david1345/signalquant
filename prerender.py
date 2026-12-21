@@ -215,7 +215,11 @@ def run(S, E, P, M, L):
     days = max(0, len(P.get("days") or []) - 1)
     write("index.html", fill("index", dict(G, **acc, **{"paper-run": f'{S["paper_running"]} of {S["paper_total"]}', "live-run": f'{S["live_running"]} of {S["live_total"]}',
                                                        "updated": hm(S["generated_wpg"]), "fwd-start": hm(P.get("start_wpg")), "fam-n": sum(e["family"] != "-" for e in paper),
-                                                       "port-a": usd(A["value"]) if A else "—", "day-n": days}),
+                                                       "port-a": usd(A["value"]) if A else "—", "day-n": days,
+                                                       # 2026-12-21 intro redesign: hero button count + entry cards (all from the 5-minute feed)
+                                                       "eng-n": S["paper_total"], "port-n": len(P.get("ports") or []) or "—",
+                                                       "big-n": f'{sum(e["big_wins"] for e in paper):,}', "big-eng": sum(e["big_wins"] > 0 for e in paper),
+                                                       "brk-n": S["brakes"], "floor-n": S["floor"]}),
                              {"fam": fam_table(engs)}))
 
     # overview
