@@ -1,0 +1,29 @@
+# --- backups (AGENTS.md backup rule: file.bakYYYYMMDDHHmm + .txt note) ---
+*.bak*
+site.bak*/
+site_backup_before_ga4/
+
+# --- secrets / credentials (none found on 2026-12-20, kept as a guard) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials*
+*.sqlite
+*.db
+
+# --- runtime output ---
+*.log
+__pycache__/
+*.py[cod]
+
+# --- macOS ---
+.DS_Store
+
+# --- build output: regenerated every 5 min by export.py / build.py / prerender.py,
+#     served locally through the Cloudflare tunnel (not by GitHub) ---
+site/

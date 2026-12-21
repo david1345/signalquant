@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEXUS — Engines</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0F1C}
+a{color:#8FB8FF}a:hover{color:#C2D8FF}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0A0F1C; color: #E7EDF7; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+
+<header style="border-bottom: 1px solid #1E2940; background: #0D1424">
+<div style="padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #E7EDF7; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.04em; min-height: 44px">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 26 26" style="fill: none; stroke: #5B9DFF; stroke-width: 2"><path d="M3 21 L9 9 L14 16 L19 5 L23 12"></path></svg>NEXUS</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<span style="padding: 6px 10px; border: 1px solid #1E2940; border-radius: 999px; color: #C4CEDD">Paper · 83 engines</span>
+<span style="padding: 6px 10px; border: 1px solid #1E2940; border-radius: 999px; color: #C4CEDD">Live · 4 accounts</span>
+<span style="padding: 6px 10px; border: 1px solid #2B5D46; border-radius: 999px; color: #7FE0B4">Feed OK</span>
+<span style="padding: 6px 10px; border: 1px solid #1E2940; border-radius: 999px; color: #9AA8BF">[hh:mm] Winnipeg</span>
+</div>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; align-items: stretch">
+<nav aria-label="Console" style="flex: 1 1 220px; max-width: 260px; box-sizing: border-box; padding: 20px 14px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #1E2940">
+<span style="padding: 6px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA8BF; letter-spacing: 0.08em">DECIDE</span>
+<a href="Overview.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #C4CEDD; border: 1px solid transparent">Overview</a>
+<a href="Portfolio.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #C4CEDD; border: 1px solid transparent">Portfolio Lab</a>
+<a href="Engines.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #FFFFFF; background: #15203A; border: 1px solid #2F6FE0">Engines</a>
+<a href="Market.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #C4CEDD; border: 1px solid transparent">Market Radar</a>
+<span style="padding: 14px 12px 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA8BF; letter-spacing: 0.08em">VERIFY &amp; CONTROL</span>
+<a href="LivePaper.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #C4CEDD; border: 1px solid transparent">Live vs Paper</a>
+<a href="Research.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #C4CEDD; border: 1px solid transparent">Research Lab</a>
+<a href="Risk.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #C4CEDD; border: 1px solid transparent">Risk &amp; Brakes</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 32px; line-height: 1.15">Engines</h1>
+<p style="margin: 0; color: #9AA8BF; max-width: 860px">Every paper engine with the columns that describe how it earns: exit family, side, entries a day and big wins. The 7-day column is shown last on purpose.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #9AA8BF">Search<input type="search" placeholder="engine or family" style="min-height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid #26324A; background: #111A2C; color: #E7EDF7; font: inherit; width: 220px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #9AA8BF">Exit family<select style="min-height: 40px; padding: 0 10px; border-radius: 8px; border: 1px solid #26324A; background: #111A2C; color: #E7EDF7; font: inherit"><option>All</option><option>A · 1-min 4-EMA</option><option>B · 5-min 4-EMA</option><option>B+ · 5-min + flip</option><option>C · Partial TP + trail + timer</option><option>D · Pullback own exits</option><option>E · 3R trail</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #9AA8BF">Side<select style="min-height: 40px; padding: 0 10px; border-radius: 8px; border: 1px solid #26324A; background: #111A2C; color: #E7EDF7; font: inherit"><option>Long + short</option><option>Long only</option><option>Short only</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #9AA8BF">Sort<select style="min-height: 40px; padding: 0 10px; border-radius: 8px; border: 1px solid #26324A; background: #111A2C; color: #E7EDF7; font: inherit"><option>Balance</option><option>Big wins</option><option>Entries a day</option><option>Days running</option></select></label>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; color: #C4CEDD"><input type="checkbox" checked style="width: 18px; height: 18px">Hide stopped originals</label>
+</div>
+
+<div style="overflow-x: auto; border: 1px solid #1E2940; border-radius: 12px">
+<table style="width: 100%; min-width: 960px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #9AA8BF; background: #111A2C">
+<th scope="col" style="padding: 12px; font-weight: 500">#</th><th scope="col" style="padding: 12px; font-weight: 500">Engine</th><th scope="col" style="padding: 12px; font-weight: 500">Exit</th><th scope="col" style="padding: 12px; font-weight: 500">Side</th><th scope="col" style="padding: 12px; font-weight: 500; text-align: right">Balance 12/14</th><th scope="col" style="padding: 12px; font-weight: 500; text-align: right">Entries / day</th><th scope="col" style="padding: 12px; font-weight: 500; text-align: right">Big wins</th><th scope="col" style="padding: 12px; font-weight: 500; text-align: right">7 days</th>
+</tr></thead>
+<tbody style="font-family: 'JetBrains Mono', monospace">
+<tr style="border-top: 1px solid #1E2940"><td style="padding: 12px; color: #9AA8BF">1</td><td style="padding: 12px"><a href="EngineDetail.dc.html">winfollow_long4</a></td><td style="padding: 12px">A</td><td style="padding: 12px">L</td><td style="padding: 12px; text-align: right">$2,563</td><td style="padding: 12px; text-align: right">7.6</td><td style="padding: 12px; text-align: right">9</td><td style="padding: 12px; text-align: right; color: #FF9B70">−246</td></tr>
+<tr style="border-top: 1px solid #1E2940"><td style="padding: 12px; color: #9AA8BF">2</td><td style="padding: 12px"><a href="EngineDetail.dc.html">hunter_v2_eg</a></td><td style="padding: 12px">C</td><td style="padding: 12px">L</td><td style="padding: 12px; text-align: right">$2,535</td><td style="padding: 12px; text-align: right">3.1</td><td style="padding: 12px; text-align: right">6</td><td style="padding: 12px; text-align: right; color: #7FE0B4">+564</td></tr>
+<tr style="border-top: 1px solid #1E2940; background: #121C31"><td style="padding: 12px; color: #9AA8BF">3</td><td style="padding: 12px"><a href="EngineDetail.dc.html">hunter</a></td><td style="padding: 12px">A</td><td style="padding: 12px">L</td><td style="padding: 12px; text-align: right">$2,190</td><td style="padding: 12px; text-align: right">5.9</td><td style="padding: 12px; text-align: right">25</td><td style="padding: 12px; text-align: right; color: #FF9B70">−522</td></tr>
+<tr style="border-top: 1px solid #1E2940"><td style="padding: 12px; color: #9AA8BF">4</td><td style="padding: 12px"><a href="EngineDetail.dc.html">winfollow_ls6</a></td><td style="padding: 12px">A</td><td style="padding: 12px">L/S</td><td style="padding: 12px; text-align: right">$2,141</td><td style="padding: 12px; text-align: right">14.1</td><td style="padding: 12px; text-align: right">11</td><td style="padding: 12px; text-align: right; color: #FF9B70">−119</td></tr>
+<tr style="border-top: 1px solid #1E2940"><td style="padding: 12px; color: #9AA8BF">5</td><td style="padding: 12px"><a href="EngineDetail.dc.html">adaptive_regime</a></td><td style="padding: 12px">A</td><td style="padding: 12px">L/S</td><td style="padding: 12px; text-align: right">$1,667</td><td style="padding: 12px; text-align: right">5.9</td><td style="padding: 12px; text-align: right">4</td><td style="padding: 12px; text-align: right; color: #FF9B70">−165</td></tr>
+<tr style="border-top: 1px solid #1E2940"><td style="padding: 12px; color: #9AA8BF">6</td><td style="padding: 12px"><a href="EngineDetail.dc.html">rev4_long_f</a></td><td style="padding: 12px">D</td><td style="padding: 12px">L + flip</td><td style="padding: 12px; text-align: right">$1,641</td><td style="padding: 12px; text-align: right">6.0</td><td style="padding: 12px; text-align: right">3</td><td style="padding: 12px; text-align: right; color: #7FE0B4">+21</td></tr>
+<tr style="border-top: 1px solid #1E2940"><td style="padding: 12px; color: #9AA8BF">7</td><td style="padding: 12px"><a href="EngineDetail.dc.html">claude_atr_f</a></td><td style="padding: 12px">A</td><td style="padding: 12px">L/S</td><td style="padding: 12px; text-align: right">$1,630</td><td style="padding: 12px; text-align: right">9.1</td><td style="padding: 12px; text-align: right">2</td><td style="padding: 12px; text-align: right; color: #FF9B70">−328</td></tr>
+<tr style="border-top: 1px solid #1E2940"><td style="padding: 12px; color: #9AA8BF">8</td><td style="padding: 12px"><a href="EngineDetail.dc.html">m5m1_glc10</a></td><td style="padding: 12px">B</td><td style="padding: 12px">L</td><td style="padding: 12px; text-align: right">$1,509</td><td style="padding: 12px; text-align: right">23.1</td><td style="padding: 12px; text-align: right">10</td><td style="padding: 12px; text-align: right; color: #7FE0B4">+1,072</td></tr>
+<tr style="border-top: 1px solid #1E2940"><td style="padding: 12px; color: #9AA8BF">9</td><td style="padding: 12px"><a href="EngineDetail.dc.html">combo_c6_ignfan</a></td><td style="padding: 12px">C</td><td style="padding: 12px">[side]</td><td style="padding: 12px; text-align: right">$1,451</td><td style="padding: 12px; text-align: right">2.0</td><td style="padding: 12px; text-align: right">0</td><td style="padding: 12px; text-align: right; color: #9AA8BF">[—]</td></tr>
+<tr style="border-top: 1px solid #1E2940"><td style="padding: 12px; color: #9AA8BF">10</td><td style="padding: 12px"><a href="EngineDetail.dc.html">hunter_v2</a></td><td style="padding: 12px">C</td><td style="padding: 12px">L</td><td style="padding: 12px; text-align: right">$1,448</td><td style="padding: 12px; text-align: right">2.9</td><td style="padding: 12px; text-align: right">13</td><td style="padding: 12px; text-align: right; color: #FF9B70">−125</td></tr>
+<tr style="border-top: 1px solid #1E2940"><td style="padding: 12px; color: #9AA8BF">11</td><td style="padding: 12px"><a href="EngineDetail.dc.html">grok_srx</a></td><td style="padding: 12px">A</td><td style="padding: 12px">L/S</td><td style="padding: 12px; text-align: right">$1,362</td><td style="padding: 12px; text-align: right">10.6</td><td style="padding: 12px; text-align: right">3</td><td style="padding: 12px; text-align: right; color: #7FE0B4">+27</td></tr>
+<tr style="border-top: 1px solid #1E2940"><td style="padding: 12px; color: #9AA8BF">12</td><td style="padding: 12px"><a href="EngineDetail.dc.html">m5m1_gs0</a></td><td style="padding: 12px">B</td><td style="padding: 12px">S</td><td style="padding: 12px; text-align: right">$1,301</td><td style="padding: 12px; text-align: right">[n]</td><td style="padding: 12px; text-align: right">8</td><td style="padding: 12px; text-align: right; color: #FF9B70">−204</td></tr>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #9AA8BF">
+<span>Showing 12 of 83 · balances net of deposits · big wins = positions closed at +500% ROE or more since start · 7 days = realized 12/07 18:00 – 12/14 18:00</span>
+<div style="display: flex; gap: 8px">
+<button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #26324A; background: #111A2C; color: #C4CEDD; font: inherit">Previous</button>
+<button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #26324A; background: #111A2C; color: #C4CEDD; font: inherit">Next</button>
+</div>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

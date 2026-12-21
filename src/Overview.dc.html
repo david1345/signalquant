@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEXUS — Overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0F1C}
+a{color:#8FB8FF}a:hover{color:#C2D8FF}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0A0F1C; color: #E7EDF7; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5">
+
+<header style="border-bottom: 1px solid #1E2940; background: #0D1424">
+<div style="padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #E7EDF7; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.04em; min-height: 44px">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 26 26" style="fill: none; stroke: #5B9DFF; stroke-width: 2"><path d="M3 21 L9 9 L14 16 L19 5 L23 12"></path></svg>NEXUS</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<span style="padding: 6px 10px; border: 1px solid #1E2940; border-radius: 999px; color: #C4CEDD">Paper · 83 engines</span>
+<span style="padding: 6px 10px; border: 1px solid #1E2940; border-radius: 999px; color: #C4CEDD">Live · 4 accounts</span>
+<span style="padding: 6px 10px; border: 1px solid #2B5D46; border-radius: 999px; color: #7FE0B4">Feed OK</span>
+<span style="padding: 6px 10px; border: 1px solid #1E2940; border-radius: 999px; color: #9AA8BF">[hh:mm] Winnipeg</span>
+</div>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; align-items: stretch">
+<nav aria-label="Console" style="flex: 1 1 220px; max-width: 260px; box-sizing: border-box; padding: 20px 14px; display: flex; flex-direction: column; gap: 4px; border-right: 1px solid #1E2940">
+<span style="padding: 6px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA8BF; letter-spacing: 0.08em">DECIDE</span>
+<a href="Overview.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #FFFFFF; background: #15203A; border: 1px solid #2F6FE0">Overview</a>
+<a href="Portfolio.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #C4CEDD; border: 1px solid transparent">Portfolio Lab</a>
+<a href="Engines.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #C4CEDD; border: 1px solid transparent">Engines</a>
+<a href="Market.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #C4CEDD; border: 1px solid transparent">Market Radar</a>
+<span style="padding: 14px 12px 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9AA8BF; letter-spacing: 0.08em">VERIFY &amp; CONTROL</span>
+<a href="LivePaper.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #C4CEDD; border: 1px solid transparent">Live vs Paper</a>
+<a href="Research.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #C4CEDD; border: 1px solid transparent">Research Lab</a>
+<a href="Risk.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; color: #C4CEDD; border: 1px solid transparent">Risk &amp; Brakes</a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 56px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 32px; line-height: 1.15">Overview</h1>
+<p style="margin: 0; color: #9AA8BF">The four live Bybit accounts as one portfolio. Live figures come from the exchange ledger only.</p>
+</div>
+<div role="group" aria-label="Period" style="display: flex; gap: 6px">
+<button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #1E2940; background: #111A2C; color: #C4CEDD; font: inherit">Today</button>
+<button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #2F6FE0; background: #15203A; color: #FFFFFF; font: inherit">7D</button>
+<button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #1E2940; background: #111A2C; color: #C4CEDD; font: inherit">4W</button>
+<button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #1E2940; background: #111A2C; color: #C4CEDD; font: inherit">All</button>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 14px">
+<div style="background: #111A2C; border: 1px solid #1E2940; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="color: #9AA8BF; font-size: 13px">Total equity (4 accounts)</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 600">[$ total]</span><span style="color: #9AA8BF; font-size: 13px">net of deposits</span></div>
+<div style="background: #111A2C; border: 1px solid #1E2940; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="color: #9AA8BF; font-size: 13px">Realized, period</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 600">[± $]</span><span style="color: #9AA8BF; font-size: 13px">fees and funding included</span></div>
+<div style="background: #111A2C; border: 1px solid #1E2940; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="color: #9AA8BF; font-size: 13px">Unrealized</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 600">[± $]</span><span style="color: #9AA8BF; font-size: 13px">[n] open positions</span></div>
+<div style="background: #111A2C; border: 1px solid #1E2940; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="color: #9AA8BF; font-size: 13px">Drawdown from peak</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 600">[−%]</span><span style="color: #9AA8BF; font-size: 13px">limit [−20%] combined</span></div>
+<div style="background: #111A2C; border: 1px solid #1E2940; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><span style="color: #9AA8BF; font-size: 13px">Mirror gaps</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 600">[n]</span><a href="LivePaper.dc.html" style="font-size: 13px">open Live vs Paper</a></div>
+</div>
+
+<section aria-labelledby="eq" style="background: #111A2C; border: 1px solid #1E2940; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><h2 id="eq" style="margin: 0; font-size: 18px">Combined equity and drawdown</h2><span style="color: #9AA8BF; font-size: 13px">daily close 19:00 Winnipeg · live vs. same accounts on paper</span></div>
+<div style="height: 260px; border-radius: 8px; background: #0D1424; border: 1px dashed #2A3756; display: flex; align-items: center; justify-content: center; color: #9AA8BF; text-align: center; padding: 16px">[Chart: live equity line, paper-mirror line, drawdown band below]</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: #C4CEDD">
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 18px; height: 3px; background: #5B9DFF"></span>Live (exchange)</span>
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 18px; height: 0; border-top: 3px dashed #9AA8BF"></span>Paper mirror</span>
+<span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 18px; height: 10px; background: #3A2A26"></span>Drawdown</span>
+</div>
+</section>
+
+<section aria-labelledby="acc" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><h2 id="acc" style="margin: 0; font-size: 18px">Accounts</h2><a href="Portfolio.dc.html" style="font-size: 14px">Roles are set in the Portfolio Lab</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 14px">
+<article style="background: #111A2C; border: 1px solid #1E2940; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><b>ACC1 · Long ride</b><span style="font-size: 12px; padding: 3px 8px; border-radius: 999px; border: 1px solid #2F6FE0; color: #8FB8FF">mirror</span></div>
+<span style="font-family: 'JetBrains Mono', monospace; color: #C4CEDD">hunter · long</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; font-size: 14px"><span style="color: #9AA8BF">Equity</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">[$]</span><span style="color: #9AA8BF">Period</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">[± $]</span><span style="color: #9AA8BF">Open</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">[n]</span><span style="color: #9AA8BF">Hard stop</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">−250% ROE</span></div>
+</article>
+<article style="background: #111A2C; border: 1px solid #1E2940; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><b>ACC2 · Long ride</b><span style="font-size: 12px; padding: 3px 8px; border-radius: 999px; border: 1px solid #2F6FE0; color: #8FB8FF">mirror</span></div>
+<span style="font-family: 'JetBrains Mono', monospace; color: #C4CEDD">winfollow_long4 · long</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; font-size: 14px"><span style="color: #9AA8BF">Equity</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">[$]</span><span style="color: #9AA8BF">Period</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">[± $]</span><span style="color: #9AA8BF">Open</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">[n]</span><span style="color: #9AA8BF">Hard stop</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">−125% ROE</span></div>
+</article>
+<article style="background: #111A2C; border: 1px solid #1E2940; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><b>ACC3 · Quick-harvest short</b><span style="font-size: 12px; padding: 3px 8px; border-radius: 999px; border: 1px solid #2F6FE0; color: #8FB8FF">mirror</span></div>
+<span style="font-family: 'JetBrains Mono', monospace; color: #C4CEDD">duet_pre25s5 · short</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; font-size: 14px"><span style="color: #9AA8BF">Equity</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">[$]</span><span style="color: #9AA8BF">Period</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">[± $]</span><span style="color: #9AA8BF">Open</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">[n]</span><span style="color: #9AA8BF">Stop</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">1R on exchange</span></div>
+</article>
+<article style="background: #111A2C; border: 1px solid #1E2940; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><b>ACC4 · Long/short</b><span style="font-size: 12px; padding: 3px 8px; border-radius: 999px; border: 1px solid #2F6FE0; color: #8FB8FF">mirror</span></div>
+<span style="font-family: 'JetBrains Mono', monospace; color: #C4CEDD">duet_pre25t3 · both</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; font-size: 14px"><span style="color: #9AA8BF">Equity</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">[$]</span><span style="color: #9AA8BF">Period</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">[± $]</span><span style="color: #9AA8BF">Open</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">[n]</span><span style="color: #9AA8BF">Stop</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">1R on exchange</span></div>
+</article>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 14px">
+<section aria-labelledby="chg" style="background: #111A2C; border: 1px solid #1E2940; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="chg" style="margin: 0; font-size: 18px">Rule changes · 12/14</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; color: #9AA8BF">23:21</span><span>Portfolio forward test started, compositions A–E fixed</span></li>
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; color: #9AA8BF">16:58</span><span>Hard stops back on the five 3R-exit engines</span></li>
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; color: #9AA8BF">15:32</span><span>3R trail exit on hunter_early, adaptive_follow, adaptive_gravity, gemini_h3, qwen_eg; copy hunter_v2_r3 started</span></li>
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; color: #9AA8BF">15:17</span><span>qwen, qwen_eg hard stop −250% → −125%</span></li>
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; color: #9AA8BF">15:12</span><span>New flips off: gemini_mr, rev4_srx</span></li>
+</ol>
+<a href="Risk.dc.html" style="font-size: 14px">All brakes and stops</a>
+</section>
+<section aria-labelledby="al" style="background: #111A2C; border: 1px solid #1E2940; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="al" style="margin: 0; font-size: 18px">Alerts fire when</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<li style="display: flex; gap: 10px"><span style="color: #F5B46A; font-family: 'JetBrains Mono', monospace">!</span><span>A live account differs from its paper engine (entry missed, stop price, size)</span></li>
+<li style="display: flex; gap: 10px"><span style="color: #F5B46A; font-family: 'JetBrains Mono', monospace">!</span><span>Two or more accounts hold the same coin in the same direction</span></li>
+<li style="display: flex; gap: 10px"><span style="color: #F5B46A; font-family: 'JetBrains Mono', monospace">!</span><span>An engine falls past 1.5× its worst paper drawdown</span></li>
+<li style="display: flex; gap: 10px"><span style="color: #F5B46A; font-family: 'JetBrains Mono', monospace">!</span><span>Price feed or exchange API stale for 60 s: new entries pause</span></li>
+<li style="display: flex; gap: 10px"><span style="color: #F5B46A; font-family: 'JetBrains Mono', monospace">!</span><span>A position has no stop resting on the exchange</span></li>
+</ul>
+</section>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
