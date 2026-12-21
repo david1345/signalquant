@@ -76,6 +76,10 @@ The data comes from `export.py`, which needs the private trading stack's dashboa
 from this repository. To try the pages with data, place JSON files with the same names and shape in `site/data/` and run
 `python3 build.py` again.
 
+## License
+
+MIT. See [LICENSE](LICENSE).
+
 ## Disclaimer
 
 SignalQuant is a research log, not financial advice. Nothing here is an offer, a solicitation or a recommendation to trade.

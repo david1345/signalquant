@@ -8,10 +8,15 @@ from en_text import public, stripped
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "site", "data")
-EMA = "~/clawd/crypto_reversal_bot/ema_anti"
-SCAN = os.path.join(EMA, "research/claude_work/full_1014/trend_scan/out")
-API = "http://127.0.0.1:8089"
-FEED = "http://127.0.0.1:8088/snapshot"
+# Data sources come from the environment; the defaults match the operator's setup.
+#   NEXUS_EMA_DIR   trading stack directory (ledgers, regime history, portfolio_compare)
+#   NEXUS_SCAN_DIR  hourly trend-scan output (default: <NEXUS_EMA_DIR>/research/claude_work/full_1014/trend_scan/out)
+#   NEXUS_API       dashboard API base URL
+#   NEXUS_FEED      price-feed snapshot URL
+EMA = os.path.expanduser(os.environ.get("NEXUS_EMA_DIR", "~/clawd/crypto_reversal_bot/ema_anti"))
+SCAN = os.path.expanduser(os.environ.get("NEXUS_SCAN_DIR", os.path.join(EMA, "research/claude_work/full_1014/trend_scan/out")))
+API = os.environ.get("NEXUS_API", "http://127.0.0.1:8089").rstrip("/")
+FEED = os.environ.get("NEXUS_FEED", "http://127.0.0.1:8088/snapshot")
 # All displayed times are UTC (2026-12-17). Daily P&L buckets are UTC dates.
 # JSON keys keep their legacy *_wpg names; the values are UTC strings.
 UTC = dt.timezone.utc
