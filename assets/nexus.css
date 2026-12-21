@@ -146,3 +146,26 @@ a.ix-lnk:hover,a.ix-lnk:focus-visible{border-color:var(--acc2);background:#131F3
  .ix-lnk .v{font-size:19px}
  .ix-cards .big{font-size:26px}
 }
+/* 2026-12-21 intro, pass 2: primary vs secondary hero button, whole-card links, folded research, % vs start, mobile hero */
+.ix-hero .ctl .btn:not(.pri){background:transparent;border-color:var(--line2);color:var(--tx2);font-weight:500}
+.ix-hero .ctl .btn:not(.pri):hover{color:#fff;border-color:var(--acc2)}
+a.ix-lnk{cursor:pointer}
+a.ix-lnk:hover .ix-go,a.ix-lnk:focus-visible .ix-go{text-decoration:underline}
+a.ix-lnk:hover{transform:translateY(-1px)}
+.ix-pct{font-size:15px;font-weight:500;margin-left:6px;vertical-align:middle}
+.ix-key{margin:0;color:var(--tx2);max-width:880px}
+.ix-fold{gap:10px}
+details.ix-more>summary{cursor:pointer;color:var(--acc);font-size:14px;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:32px}
+details.ix-more>summary::-webkit-details-marker{display:none}
+details.ix-more>summary::after{content:"→";transition:transform .15s}
+details.ix-more[open]>summary::after{transform:rotate(90deg)}
+details.ix-more[open]>summary{margin-bottom:10px}
+.card details.ix-more>summary{font-size:13px;min-height:28px}
+@media (max-width:640px){
+ .ix-hero h1{font-size:clamp(28px,8.4vw,40px);line-height:1.1}
+ .ix-hero h1 br{display:none}
+ .ix-hero .eyebrow{font-size:10.5px;letter-spacing:.08em}
+ .ix-hero{gap:12px}
+ .ix-hero .ctl{gap:8px}
+ .ix-hero .ctl .btn{min-height:44px}
+}

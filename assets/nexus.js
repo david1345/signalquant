@@ -130,6 +130,10 @@
         "eng-n": String(s.paper_total), "port-n": String((P.ports || []).length || "—"),
         "big-n": paper.reduce((a, e) => a + (e.big_wins || 0), 0).toLocaleString("en-US"), "big-eng": String(paper.filter((e) => e.big_wins > 0).length),
         "brk-n": String(s.brakes), "floor-n": String(s.floor),
+        /* 2026-12-21: Composition A vs its start (start = value - realized - unrealized), same as prerender.py */
+        "port-a-pct": (function () { if (!Aport) return "—"; const st = Aport.value - Aport.realized - Aport.unreal; if (!(st > 0)) return "—";
+          const p = (Aport.value / st - 1) * 100; return '<span class="' + cls(p) + '">' + (p >= 0 ? "+" : "") + p.toFixed(1) + "%</span>"; })(),
+        "port-a-start": Aport ? usd(Aport.value - Aport.realized - Aport.unreal) : "—",
       });
       famTable(E.engines, $("#fam"));
       const A = (P.ports || [])[0];

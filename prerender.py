@@ -213,13 +213,18 @@ def run(S, E, P, M, L):
             acc[f"acc{i}"] = (f'<span class="{cls(v)}">{usd(v, True)}</span> realized + unrealized on $1,000 since {hm(P.get("start_wpg"))} · ' +
                               ('<span class="tag ok">engine running</span>' if e.get("running") else '<span class="tag bad">engine stopped</span>'))
     days = max(0, len(P.get("days") or []) - 1)
+    # 2026-12-21: Composition A vs its start, from the feed (start = value - realized - unrealized = 4 accounts x $1,000)
+    a_start = (A["value"] - A["realized"] - A["unreal"]) if A else 0.0
+    a_pct = (A["value"] / a_start - 1) * 100 if A and a_start > 0 else None
+    a_pct_html = f'<span class="{cls(a_pct)}">{a_pct:+.1f}%</span>' if a_pct is not None else "—"
     write("index.html", fill("index", dict(G, **acc, **{"paper-run": f'{S["paper_running"]} of {S["paper_total"]}', "live-run": f'{S["live_running"]} of {S["live_total"]}',
                                                        "updated": hm(S["generated_wpg"]), "fwd-start": hm(P.get("start_wpg")), "fam-n": sum(e["family"] != "-" for e in paper),
                                                        "port-a": usd(A["value"]) if A else "—", "day-n": days,
                                                        # 2026-12-21 intro redesign: hero button count + entry cards (all from the 5-minute feed)
                                                        "eng-n": S["paper_total"], "port-n": len(P.get("ports") or []) or "—",
                                                        "big-n": f'{sum(e["big_wins"] for e in paper):,}', "big-eng": sum(e["big_wins"] > 0 for e in paper),
-                                                       "brk-n": S["brakes"], "floor-n": S["floor"]}),
+                                                       "brk-n": S["brakes"], "floor-n": S["floor"],
+                                                       "port-a-pct": a_pct_html, "port-a-start": usd(a_start) if A else "—"}),
                              {"fam": fam_table(engs)}))
 
     # overview

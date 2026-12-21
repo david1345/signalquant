@@ -5,14 +5,14 @@
 <div class="wrap">
 <section class="hero ix-hero">
 <span class="eyebrow">CRYPTO FUTURES · MULTI-ENGINE RESEARCH · BYBIT</span>
-<h1>Many engines.<br>One portfolio.<br>No chasing.</h1>
+<h1>Many engines.<br> One portfolio.<br> No chasing.</h1>
 <p class="lead ix-one">Dozens of futures engines on paper, judged by <em>how</em> they make money, not by last week's return.</p>
 <div class="ctl"><a class="btn pri" href="portfolio.html" data-ga="click_portfolio" data-ga-loc="hero">See the 4-account test</a><a class="btn" href="engines.html" data-ga="click_engines" data-ga-loc="hero"><span>Compare <span data-b="eng-n">—</span> engines</span></a></div>
-<p class="small"><span class="tag ok">live data</span> <span class="mut">every 5 min · updated <span data-b="updated">—</span> UTC</span></p>
+<p class="small"><span class="tag ok">live data</span> <span class="mut"><span data-b="eng-n">—</span> paper engines on file · every 5 min · updated <span data-b="updated">—</span> UTC</span></p>
 <div class="grid ix-kpis">
-<a class="kpi ix-lnk" href="portfolio.html" data-ga="click_portfolio" data-ga-loc="kpi_composition_a"><span class="l">Composition A now</span><span class="v" data-b="port-a">—</span><span class="small mut">paper · day <span data-b="day-n">—</span> · not a ranking · since <span data-b="fwd-start">—</span> · $4,000 start</span><span class="ix-go">Portfolio Lab →</span></a>
+<a class="kpi ix-lnk" href="portfolio.html" data-ga="click_portfolio" data-ga-loc="kpi_composition_a"><span class="l">Composition A now</span><span class="v"><span data-b="port-a">—</span> <span class="ix-pct" data-b="port-a-pct">—</span></span><span class="small mut">paper · vs <span data-b="port-a-start">—</span> start · day <span data-b="day-n">—</span> · since <span data-b="fwd-start">—</span> · not a ranking</span><span class="ix-go">Portfolio Lab →</span></a>
 <a class="kpi ix-lnk" href="portfolio.html" data-ga="click_portfolio" data-ga-loc="kpi_rotation"><span class="l">Rotation rules that lost</span><span class="v">11 of 12</span><span class="small mut">swapping into the last 1–14 days' top engines · measured 12/07 · so compositions stay fixed</span><span class="ix-go">Portfolio Lab →</span></a>
-<a class="kpi ix-lnk" href="engines.html" data-ga="click_engines" data-ga-loc="kpi_long_short"><span class="l">Closed at +1,000% ROE or more</span><span class="v">63 long · 4 short</span><span class="small mut">23,087 paper positions · measured 12/07</span><span class="ix-go">Engines →</span></a>
+<a class="kpi ix-lnk" href="engines.html" data-ga="click_engines" data-ga-loc="kpi_long_short"><span class="l">Closed at +1,000% ROE or more</span><span class="v">63 long · 4 short</span><span class="small mut">23,087 paper positions of 36 engines (Oct–Dec run) · measured 12/07</span><span class="ix-go">Engines →</span></a>
 </div>
 <p class="small mut ix-basis">How these are counted: <a href="methodology.html" data-ga="click_methodology" data-ga-loc="kpi_basis">Methodology</a></p>
 </section>
@@ -20,7 +20,7 @@
 <section class="sec ix-entry" aria-label="Start here">
 <div class="grid ix-cards">
 <a class="card ix-lnk" href="portfolio.html" data-ga="click_portfolio" data-ga-loc="card_portfolio"><span class="eyebrow">PORTFOLIO LAB</span><h3>Can a fixed four-account mix beat chasing the leaderboard?</h3><div class="big" data-b="port-n">—</div><span class="small mut">compositions on paper, left fixed since <span data-b="fwd-start">—</span> UTC</span><span class="ix-go">Open the Portfolio Lab →</span></a>
-<a class="card ix-lnk" href="engines.html" data-ga="click_engines" data-ga-loc="card_engines"><span class="eyebrow">ENGINES</span><h3>Which engines earn from a few very large wins?</h3><div class="big" data-b="big-n">—</div><span class="small mut">positions closed at +500% ROE or more, in <span data-b="big-eng">—</span> of <span data-b="eng-n">—</span> paper engines since each started</span><span class="ix-go">Compare the engines →</span></a>
+<a class="card ix-lnk" href="engines.html" data-ga="click_engines" data-ga-loc="card_engines"><span class="eyebrow">ENGINES</span><h3>Which engines earn from a few very large wins?</h3><div class="big" data-b="big-n">—</div><span class="small mut">positions closed at +500% ROE or more, in <span data-b="big-eng">—</span> of <span data-b="eng-n">—</span> paper engines on file, since each started</span><span class="ix-go">Compare the engines →</span></a>
 <a class="card ix-lnk" href="risk.html" data-ga="click_risk" data-ga-loc="card_risk"><span class="eyebrow">RISK &amp; BRAKES</span><h3>Which engines are cutting their size right now?</h3><div class="big" data-b="brk-n">—</div><span class="small mut">running engines on a size brake, <span data-b="floor-n">—</span> on the $20 floor · as of <span data-b="updated">—</span> UTC</span><span class="ix-go">See Risk &amp; Brakes →</span></a>
 </div>
 </section>
@@ -29,33 +29,35 @@
 <h2>Four accounts, four payoff shapes</h2><p class="small"><span class="tag ok">live data</span> <span class="mut">as of <span data-b="updated">—</span> UTC</span></p>
 <p class="lead">Accounts are split by how they earn, not by direction. This composition (A) runs as a <strong>paper forward test</strong> next to four alternatives; no live money follows it yet.</p>
 <div class="grid">
-<div class="card"><span class="eyebrow">ACCOUNT 1</span><h3>Long ride</h3><p class="mut">Wide stop, holds the trend to the end. Lives on a few large runs.</p><p class="mono small">hunter · long</p><p class="small" data-b="acc0">—</p></div>
-<div class="card"><span class="eyebrow">ACCOUNT 2</span><h3>Long ride, another family</h3><p class="mut">Same shape, different signal source, so the big days do not overlap.</p><p class="mono small">winfollow_long4 · long</p><p class="small" data-b="acc1">—</p></div>
-<div class="card"><span class="eyebrow">ACCOUNT 3</span><h3>Quick-harvest short</h3><p class="mut">1R stop, half off at +1.5R. Earns on frequency, not size. No adds.</p><p class="mono small">duet_pre25s5 · short side only in this account</p><p class="mut small">duet enters the hourly trend list, stops at one ATR, takes half at +1.5R and trails the rest. pre25 allows a long only after that coin is up 25% or more in 3 hours; shorts are unchanged. s5 blocks a new short when the market median is −5% or lower.</p><p class="small" data-b="acc2">—</p></div>
-<div class="card"><span class="eyebrow">ACCOUNT 4</span><h3>Direction-aware long/short</h3><p class="mut">Longs trail 3R and run; shorts trail 1R and bank. One engine, two exits.</p><p class="mono small">duet_pre25t3 · both</p><p class="mut small">Same duet and pre25 rules. t3 widens the long trail from 1R to 3R; the short still banks at 1R.</p><p class="small" data-b="acc3">—</p></div>
+<div class="card"><span class="eyebrow">ACCOUNT 1</span><h3>Long-term trend</h3><p class="mut">Wide stop, holds the trend to the end. Lives on a few large runs.</p><p class="small" data-b="acc0">—</p><details class="ix-more"><summary>Engine and rules</summary><p class="small"><b>Long ride</b></p><p class="mono small">hunter · long</p></details></div>
+<div class="card"><span class="eyebrow">ACCOUNT 2</span><h3>Long-term trend, second signal</h3><p class="mut">Same shape, different signal source, so the big days do not overlap.</p><p class="small" data-b="acc1">—</p><details class="ix-more"><summary>Engine and rules</summary><p class="small"><b>Long ride, another family</b></p><p class="mono small">winfollow_long4 · long</p></details></div>
+<div class="card"><span class="eyebrow">ACCOUNT 3</span><h3>Short-term harvest</h3><p class="mut">1R stop, half off at +1.5R. Earns on frequency, not size. No adds.</p><p class="small" data-b="acc2">—</p><details class="ix-more"><summary>Engine and rules</summary><p class="small"><b>Quick-harvest short</b></p><p class="mono small">duet_pre25s5 · short side only in this account</p><p class="mut small">duet enters the hourly trend list, stops at one ATR, takes half at +1.5R and trails the rest. pre25 allows a long only after that coin is up 25% or more in 3 hours; shorts are unchanged. s5 blocks a new short when the market median is −5% or lower.</p></details></div>
+<div class="card"><span class="eyebrow">ACCOUNT 4</span><h3>Adaptive long/short</h3><p class="mut">Longs trail 3R and run; shorts trail 1R and bank. One engine, two exits.</p><p class="small" data-b="acc3">—</p><details class="ix-more"><summary>Engine and rules</summary><p class="small"><b>Direction-aware long/short</b></p><p class="mono small">duet_pre25t3 · both</p><p class="mut small">Same duet and pre25 rules. t3 widens the long trail from 1R to 3R; the short still banks at 1R.</p></details></div>
 </div>
-<p class="mut small">The other four compositions, also on paper and left fixed until the review:</p>
+<details class="ix-more"><summary>The other four compositions (B–E)</summary><p class="mut small">The other four compositions, also on paper and left fixed until the review:</p>
 <ul class="mut small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">
 <li><b>B · 2-1-1</b> — two long rides (hunter, hunter v2 copy), one short (m5m1_gs150) and one long/short (claude ATR F).</li>
 <li><b>C · cross-family</b> — one engine from four families: claude ATR F, hunter v2 copy, regime and the G short.</li>
 <li><b>D · long ×4</b> — four long rides: hunter, hunter v2, its copy and winfollow long4.</li>
 <li><b>E · long/short ×4</b> — four two-sided engines: winfollow ls6, claude ATR F, regime and claude srx.</li>
-</ul>
+</ul></details>
 <p class="mut small">Each card = realized + unrealized P&amp;L of that account since the start, on $1,000. The Portfolio Lab shows realized and unrealized separately and sums the four accounts.</p>
 <p><a href="portfolio.html" data-ga="click_portfolio" data-ga-loc="accounts">See all five compositions in the Portfolio Lab →</a></p>
 </section>
 
 <section class="sec">
 <h2>Engines are grouped by how they exit</h2><p class="small"><span class="tag ok">live data</span> <span class="mut">as of <span data-b="updated">—</span> UTC</span></p>
-<p class="lead">Live count of the <span data-b="fam-n">—</span> classified paper engines. Balances are net of top-ups. Big wins = positions closed at +500% ROE or more since each engine started.</p>
+<p class="lead">Live count of the <span data-b="fam-n">—</span> classified paper engines (<span data-b="fam-n">—</span> of <span data-b="eng-n">—</span> on file have an exit family; the rest are unclassified). Balances are net of top-ups. Big wins = positions closed at +500% ROE or more since each engine started.</p>
 <div class="card" id="fam"><!--pre:fam--><div class="empty">Loading…</div><!--/pre:fam--></div>
 <p class="mut small">A count of big wins and a balance answer different questions. The balance also includes the losses in between and the size of each entry.</p>
 <p class="mut small">The family is the engine's exit rule <em>today</em>. Balances and big wins include results earned under earlier exits — family E switched to the 3R trail on 12/14, so its numbers are not 3R results yet. A row opens that family's engines.</p>
 <p><a href="engines.html" data-ga="click_engines" data-ga-loc="families">Browse all engines →</a></p>
 </section>
 
-<section class="sec" id="what">
+<section class="sec ix-fold" id="what">
 <h2>What SignalQuant does</h2>
+<p class="ix-key">Run dozens of engines on paper, record every trade, group them by how they earn, put a few into a fixed four-account portfolio, and check any live account trade by trade against its paper engine.</p>
+<details class="ix-more"><summary>Read the full research</summary>
 <div class="steps">
 <div class="step"><b>1 · RUN</b><span>Runs dozens of automated futures engines at the same time, each with its own $1,000 paper account.</span></div>
 <div class="step"><b>2 · RECORD</b><span>Keeps every trade of every engine in a ledger you can open: entry, exit, reason, fees.</span></div>
@@ -64,20 +66,26 @@
 <div class="step"><b>5 · VERIFY</b><span>When an account trades live, checks it trade by trade against its paper engine and lists every gap.</span></div>
 </div>
 <p class="mut small">Open the <a href="overview.html" data-ga="click_console" data-ga-loc="what_it_does">console overview</a> to see the engines, the portfolio test and what needs attention right now.</p>
+</details>
 </section>
 
-<section class="sec">
+<section class="sec ix-fold">
 <h2>From idea to live account</h2>
+<p class="ix-key">Research, paper, portfolio, live: a change is re-simulated with the engine's own code, traded on paper from $1,000, and reviewed every four weeks before anything goes live.</p>
+<details class="ix-more"><summary>Read the full research</summary>
 <div class="steps">
 <div class="step"><b>01 · RESEARCH</b><span>Re-simulate the change with the engine's code on historical bars. Copies, never edits to a running engine.</span></div>
 <div class="step"><b>02 · PAPER</b><span>Every engine and copy trades live prices on paper from $1,000, with a ledger you can audit.</span></div>
 <div class="step"><b>03 · PORTFOLIO</b><span>Four accounts, four payoff shapes. Reviewed every four weeks, one change at most.</span></div>
 <div class="step"><b>04 · LIVE</b><span>Planned: each live account copies its paper engine exactly — entries, adds, stop price, exits, brakes. <span class="warn">One earlier live account still runs outside this portfolio; no live money follows the four-account test yet.</span></span></div>
 </div>
+</details>
 </section>
 
-<section class="sec">
+<section class="sec ix-fold">
 <h2>Long and short are not mirror images</h2><p class="small"><span class="tag">analysis · measured 12/07 · fixed</span></p>
+<p class="ix-key">Of positions closed at +1,000% ROE or more, 63 were long and 4 short; longs win less often (30% vs 35%) but far bigger. 36 engines, measured 12/07.</p>
+<details class="ix-more"><summary>Read the full research</summary>
 <div class="grid2">
 <div class="card"><span class="mut small">Positions closed at +1,000% ROE or more</span><div class="big">63 <span class="mut" style="font-size:18px">long</span> vs 4 <span class="mut" style="font-size:18px">short</span></div>
 <p class="mut small">This card alone uses +1,000%. Everywhere else a "big win" is +500% ROE or more.</p></div>
@@ -90,15 +98,19 @@
 </div>
 <p class="mut small">Basis: 23,087 paper positions of 36 engines that ran in Oct–Dec 2026, measured 12/07. ROE = position P&amp;L ÷ its margin, so leverage is included.
 Fees and realistic stop fills are booked. Funding is not booked on paper, and adding it is not scheduled. Partial closes of one entry count as one position. <a href="methodology.html#numbers" data-ga="click_methodology" data-ga-loc="long_short">How the numbers are counted</a></p>
+</details>
 </section>
 
-<section class="sec">
+<section class="sec ix-fold">
 <h2>What we learned running dozens of engines at once</h2><p class="small"><span class="tag">analysis · measured 12/07 · fixed</span></p>
+<p class="ix-key">Rotating into recent winners lost in 11 of 12 rules, the best engines traded 3–14 times a day, and no rule ships without an engine-in-the-loop re-simulation. Measured 12/07.</p>
+<details class="ix-more"><summary>Read the full research</summary>
 <div class="grid">
 <div class="card"><div class="big">11 of 12</div><h3>Rotating into recent winners loses</h3><p class="mut">Swapping into the top engines of the last 1, 3, 7 or 14 days lost in 11 of 12 rotation rules (measured 12/07). By the time an engine tops the board, its big move has passed. Compositions here stay fixed for four weeks.</p></div>
 <div class="card"><div class="big">3–14 / day</div><h3>The best engines traded less</h3><p class="mut">On 12/07 the top balances entered 3 to 14 positions a day, and all seven engines above 20 entries a day were in the red. That was one snapshot; the <a href="engines.html">engine table</a> shows today's entries a day next to every result, exceptions included.</p></div>
 <div class="card"><div class="big">Engine-in-the-loop</div><h3>No rule ships on a ledger replay</h3><p class="mut">Deleting trades from a ledger ignores the slot each one frees. Every rule change is re-simulated with the engine's own code running, so later entries and exits cascade as they would live.</p></div>
 </div>
+</details>
 </section>
 
 <section class="sec">
