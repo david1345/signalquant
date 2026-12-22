@@ -51,6 +51,37 @@ def wpg(ts):
     return dt.datetime.fromtimestamp(ts, UTC).strftime("%Y-%m-%d %H:%M") if ts else None
 
 
+# Detailed entry reason: the 8089 ledger row may carry it under one of these keys
+# (the local chart shows e.g. "모멘텀 지속 · 3h +17.7% · 72h +94.9%(BTC 대비 ...)").
+# Translate known Korean phrases here, before en_text.public() strips Hangul.
+_ENTRY_KO = [
+    ("모멘텀 지속", "momentum continuation"), ("모멘텀", "momentum"),
+    ("신규 진입", "new entry"), ("재진입", "re-entry"), ("불타기", "add"),
+    ("플립", "flip"), ("역추세", "counter-trend"), ("추세", "trend"),
+    ("돌파", "breakout"), ("눌림", "pullback"), ("반등", "bounce"),
+    ("과매도", "oversold"), ("과매수", "overbought"),
+    ("거래량 급증", "volume surge"), ("거래량", "volume"),
+    ("완전배열", "full alignment"), ("정배열", "up alignment"),
+    ("역배열", "down alignment"), ("배열", "alignment"),
+    ("대비", "vs"), ("상승", "up"), ("하락", "down"),
+    ("강세", "strong"), ("약세", "weak"), ("횡보", "sideways"),
+    ("박스", "box"), ("지지", "support"), ("저항", "resistance"),
+    ("스퀴즈", "squeeze"), ("변동성", "volatility"),
+    ("진입", "entry"), ("지속", "continuation"),
+]
+
+def entry_reason_of(t):
+    raw = ""
+    for k in ("entry_reason", "entry_note", "entry_detail", "entry_why", "reason_entry"):
+        if t.get(k):
+            raw = str(t[k]); break
+    if not raw:
+        return ""
+    for ko, en in _ENTRY_KO:
+        raw = raw.replace(ko, en)
+    return " ".join(raw.split())[:220]
+
+
 def positions(closed, opens):
     """Ledger rows → positions (8089 rule: same coin, side and entry time = one position; partial closes summed)."""
     ok = {(o.get("symbol"), o.get("side"), o.get("entry_ts")) for o in opens or []}
@@ -60,7 +91,7 @@ def positions(closed, opens):
         if k in ok:
             continue
         p = g.setdefault(k, dict(symbol=k[0], side=k[1], entry_ts=int(k[2] or 0), exit_ts=0, pnl=0.0, margin=0.0, n=0,
-                                 reason="", lev=t.get("leverage"), entry_price=t.get("entry_price"), kind=t.get("entry_kind", "")))
+                                 reason="", lev=t.get("leverage"), entry_price=t.get("entry_price"), kind=t.get("entry_kind", ""), entry_reason=entry_reason_of(t)))
         p["pnl"] += float(t.get("pnl") or 0); p["margin"] += float(t.get("margin") or 0); p["n"] += 1
         if int(t.get("exit_ts") or 0) >= p["exit_ts"]:
             p["exit_ts"] = int(t.get("exit_ts") or 0); p["reason"] = t.get("reason") or ""; p["exit_price"] = t.get("exit_price")
@@ -145,20 +176,26 @@ def export():
         if len(curve) > 400:
             k = len(curve) / 400; curve = [curve[int(i * k)] for i in range(400)] + [curve[-1]]
         curve.append([int(now), round(eq, 2)])
+        def trade_dict(p, no):
+            return dict(no=no, symbol=p["symbol"], side=p["side"], entry=wpg(p["entry_ts"]), exit=wpg(p["exit_ts"]),
+                        entry_ts=p["entry_ts"], exit_ts=p["exit_ts"],
+                        hold_h=round((p["exit_ts"] - p["entry_ts"]) / 3600, 1), lev=p["lev"], pnl=round(p["pnl"], 2),
+                        roi=round(p["roi"], 1), parts=p["n"], reason=p["reason"], kind=p["kind"], entry_reason=p.get("entry_reason", ""),
+                        entry_price=p.get("entry_price"), exit_price=p.get("exit_price"),
+                        margin=round(p["margin"], 2),
+                        stake_pct=round(p["margin"] / max(float(d.get("start_equity") or 1000.0)
+                            + sum(float(x.get("amount") or 0) for x in (deps if isinstance(deps, list) else []) if int(x.get("ts") or 0) <= p["entry_ts"])
+                            + sum(q["pnl"] for q in ps if q["exit_ts"] <= p["entry_ts"]), 1.0) * 100, 2))
+        pos_no = {id(p): i + 1 for i, p in enumerate(ps)}
         detail = dict(row, label=d.get("engine_label") or e, peak=d.get("peak"), start_equity=d.get("start_equity"),
                       exit_mode=d.get("exit_mode"), entry_size=es, changes=(d.get("changes") or {}).get("items", [])[:40],
                       deposits_list=deps if isinstance(deps, list) else [], curve=curve,
-                      big_list=[dict(symbol=p["symbol"], side=p["side"], entry=wpg(p["entry_ts"]), exit=wpg(p["exit_ts"]),
-                                     hold_h=round((p["exit_ts"] - p["entry_ts"]) / 3600, 1), pnl=round(p["pnl"], 2), roi=round(p["roi"], 1))
-                                for p in sorted(big, key=lambda p: -p["exit_ts"])],
+                      big_list=[trade_dict(p, pos_no[id(p)]) for p in sorted(big, key=lambda p: -p["exit_ts"])],
                       open=[dict(symbol=o.get("symbol"), side=o.get("side"), entry=wpg(o.get("entry_ts")), lev=o.get("leverage"),
                                  margin=o.get("margin"), entry_price=o.get("entry_price"), price=o.get("current_price"),
                                  stop=o.get("stop_price"), pnl=o.get("unrealized_pnl"), roi=o.get("unrealized_roi"), kind=o.get("entry_kind"))
                             for o in opens],
-                      trades=[dict(symbol=p["symbol"], side=p["side"], entry=wpg(p["entry_ts"]), exit=wpg(p["exit_ts"]),
-                                   hold_h=round((p["exit_ts"] - p["entry_ts"]) / 3600, 1), lev=p["lev"], pnl=round(p["pnl"], 2),
-                                   roi=round(p["roi"], 1), parts=p["n"], reason=p["reason"], kind=p["kind"])
-                              for p in reversed(ps[-300:])])
+                      trades=[trade_dict(p, pos_no[id(p)]) for p in reversed(ps[-300:])])
         json.dump(public(detail), open(os.path.join(OUT, "engine", e + ".json.tmp"), "w"), ensure_ascii=False)
         os.replace(os.path.join(OUT, "engine", e + ".json.tmp"), os.path.join(OUT, "engine", e + ".json"))
 

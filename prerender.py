@@ -326,7 +326,7 @@ def run(S, E, P, M, L):
                             {"cutl": rtab(cut, "No size cut active"), "floorl": rtab(fl, "No engine below $400")}, PILL))
 
 
-    for pg in ("research", "methodology", "sitemap"):
+    for pg in ("research", "methodology", "sitemap", "chart"):
         write(pg + ".html", fill(pg, G, {}, PILL))
 
     # one pre-rendered page per engine
@@ -342,15 +342,31 @@ def run(S, E, P, M, L):
                      p7=f'<span class="{cls(d["pnl_7d"])}">{usd(d["pnl_7d"], True)}</span>', p24=f'<span class="{cls(d["pnl_24h"])}">{usd(d["pnl_24h"], True)}</span>',
                      peak=usd(d.get("peak")), size=esc(d.get("size_text") or "—"), exit=esc((d.get("exit_mode") or {}).get("label") or "—"))
         det = "".join(f"<li>{esc(x)}</li>" for x in ((d.get("exit_mode") or {}).get("detail") or []) + ((d.get("entry_size") or {}).get("detail") or [])) or "<li class='mut'>No detail</li>"
-        tr = table([("Coin", 0), ("Side", 0), ("Entered", 0), ("Closed", 0), ("Hold", 1), ("P&amp;L", 1), ("ROE", 1), ("Exit reason", 0)],
-                   ["<tr>" + td(esc(t["symbol"]) + (f' <span class="mut small">{t["parts"]} parts</span>' if t["parts"] > 1 else ""), first=True) + td(side(t["side"]), "Side") +
-                    td(hm(t["entry"]), "Entered") + td(hm(t["exit"]), "Closed") + td(f'{t["hold_h"]}h', "Hold", n=True) + td(usd(t["pnl"], True), "P&L", n=True, c=cls(t["pnl"])) +
-                    td(pct(t["roi"], 0, True), "ROE", n=True, c=cls(t["roi"])) + td(esc(t["reason"]), "Exit", c="small") + "</tr>" for t in d["trades"][:50]])
+        def _px(v):
+            return "—" if v is None else "$" + format(float(v), ".4g")
+        def _chart(t):
+            from urllib.parse import urlencode
+            return "chart.html?" + urlencode(dict(engine=d["engine"], symbol=t["symbol"], side=t["side"],
+                entry_ts=t.get("entry_ts") or "", exit_ts=t.get("exit_ts") or "",
+                entry_price=t.get("entry_price") if t.get("entry_price") is not None else "",
+                exit_price=t.get("exit_price") if t.get("exit_price") is not None else "",
+                pnl=t["pnl"], roi=t["roi"], lev=t.get("lev") or "", reason=t.get("reason") or "", kind=t.get("kind") or "", entry_reason=t.get("entry_reason") or "",
+                hold_h=t.get("hold_h") if t.get("hold_h") is not None else "", margin=t.get("margin") if t.get("margin") is not None else "",
+                stake_pct=t.get("stake_pct") if t.get("stake_pct") is not None else "", no=t.get("no") or ""))
+        tr = table([("#", 0), ("Coin", 0), ("Side", 0), ("Stake", 1), ("Lev", 1), ("Entered (UTC)", 0), ("Closed (UTC)", 0), ("Hold", 1), ("Entry", 1), ("Exit", 1), ("P&amp;L (ROI)", 1), ("Exit reason", 0)],
+                   ["<tr>" + td(str(t.get("no") or ""), "#") +
+                    td(f'<a href="{esc(_chart(t))}" style="display:inline-block;padding:2px 8px;border:1px solid ' + ("rgba(91,157,255,.55);background:rgba(91,157,255,.12);color:#5B9DFF" if str(t["side"]).upper().startswith("L") else "rgba(229,72,77,.55);background:rgba(229,72,77,.12);color:#ff7a7e") + f';border-radius:6px;font-weight:600;text-decoration:none">{esc(t["symbol"])}</a>' + (f' <span class="mut small">{t["parts"]} parts</span>' if t["parts"] > 1 else ""), first=True) + td(side(t["side"]), "Side") +
+                    td((f'{t["stake_pct"]}%<br><span class="mut small">({usd(t.get("margin"))})</span>' if t.get("stake_pct") is not None else "—"), "Stake", n=True) +
+                    td(f'{t["lev"]}x' if t.get("lev") else "—", "Lev", n=True) +
+                    td(hm(t["entry"]), "Entered") + td(hm(t["exit"]), "Closed") + td(f'{t["hold_h"]}h', "Hold", n=True) +
+                    td(_px(t.get("entry_price")), "Entry", n=True) + td(_px(t.get("exit_price")), "Exit", n=True) +
+                    td(usd(t["pnl"], True) + f'<br><span class="small">({pct(t["roi"], 0, True)})</span>', "P&L", n=True, c=cls(t["pnl"])) +
+                    td(esc(t["reason"]), "Exit", c="small") + "</tr>" for t in d["trades"][:50]])
         bl = d.get("big_list") or []
         bigs = (f'<p class="small mut">{len(bl)} positions closed at +500% ROE or more · {usd(sum(b["pnl"] for b in bl), True)} in total · held '
                 f'{sum(b["hold_h"] for b in bl) / len(bl):.1f} h on average · {len({b["symbol"] for b in bl})} different coins</p>' +
                 table([("Coin", 0), ("Side", 0), ("Entered", 0), ("Closed", 0), ("Hold", 1), ("P&amp;L", 1), ("ROE", 1)],
-                      ["<tr>" + td(esc(b["symbol"].replace("USDT", "")), first=True) + td(side(b["side"]), "Side") + td(hm(b["entry"]), "Entered") + td(hm(b["exit"]), "Closed") +
+                      ["<tr>" + td(f'<a href="{esc(_chart(b))}" style="display:inline-block;padding:2px 8px;border:1px solid ' + ("rgba(91,157,255,.55);background:rgba(91,157,255,.12);color:#5B9DFF" if str(b["side"]).upper().startswith("L") else "rgba(229,72,77,.55);background:rgba(229,72,77,.12);color:#ff7a7e") + f';border-radius:6px;font-weight:600;text-decoration:none">{esc(b["symbol"].replace("USDT", ""))}</a>', first=True) + td(side(b["side"]), "Side") + td(hm(b["entry"]), "Entered") + td(hm(b["exit"]), "Closed") +
                        td(f'{b["hold_h"]}h', "Hold", n=True) + td(usd(b["pnl"], True), "P&L", n=True, c="up") + td(pct(b["roi"], 0, True), "ROE", n=True, c="up") + "</tr>" for b in bl[:8]])
                 + (f'<p class="mut small">Showing 8 of {len(bl)}.</p>' if len(bl) > 8 else "")
                 ) if bl else '<div class="empty">No position has closed at +500% ROE yet</div>'
