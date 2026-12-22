@@ -13,12 +13,20 @@
   const pct = (x, d, sign) => { x = num(x); if (x == null) return "—"; return (x < 0 ? "−" : sign && x > 0 ? "+" : "") + Math.abs(x).toFixed(d == null ? 1 : d) + "%"; };
   const cls = (x) => (num(x) > 0 ? "up" : num(x) < 0 ? "dn" : "");
   const sideTxt = (s) => (String(s).toUpperCase().startsWith("L") ? "Long" : "Short");
-  const fam = { A: "1-min 4-EMA", B: "5-min 4-EMA", "B+": "5-min + flip", C: "Partial TP + trail + timer", D: "rev4 own exits", E: "3R trail", "-": "Unclassified" };
+  const fam = { A: "1-min 4-EMA", B: "5-min 4-EMA", "B+": "5-min + flip", C: "Partial TP + trail + timer", D: "rev4 own exits", E: "3R trail", F: "Big-win model, own exits", "-": "Unclassified" };
   const gloss = {
     hunter: "Wide stop, holds the trend to the end. Lives on a few large runs. Long only.",
     winfollow_long4: "Same long-ride shape as hunter, from a different signal, so the big days do not overlap.",
     duet_pre25s5: "duet enters the hourly trend list, stops at one ATR, takes half at +1.5R and trails the rest. pre25 allows a long only after that coin is up 25% or more in 3 hours; shorts are unchanged. s5 blocks a new short when the market median is −5% or lower. This portfolio account follows the short side only.",
     duet_pre25t3: "Same duet and pre25 rules. t3 widens the long trail from 1R to 3R; the short still banks at 1R.",
+    roi8_h3: "Big-win model paper (since 12/22). Long only. Exits when the 5-minute 4-EMA alignment breaks; stop at −125% ROE. Any position still open after 48 hours is closed. A model refit every week on the last 56 days scores each entry signal by its chance of reaching +500% ROE; only the highest scores are traded.",
+    roi8_hunter: "Big-win model paper (since 12/22). Long only. Exits when the 5-minute 4-EMA alignment breaks; stop at −125% ROE. Any position still open after 48 hours is closed. A model refit every week on the last 56 days scores each entry signal by its chance of reaching +500% ROE; only the highest scores are traded.",
+    roi8_thrust: "Big-win model paper (since 12/22). Long and short. Exits when price closes across the EMA50; stop at −125% ROE. Any position still open after 48 hours is closed. A model refit every week on the last 56 days scores each entry signal by its chance of reaching +500% ROE; only the highest scores are traded.",
+    roi8_reclaim: "Big-win model paper (since 12/22). Long only. Exits after two closes below the EMA20; stop at −125% ROE. Any position still open after 48 hours is closed. A model refit every week on the last 56 days scores each entry signal by its chance of reaching +500% ROE; only the highest scores are traded.",
+    roi8_retest: "Big-win model paper (since 12/22). Short only. Holds for 48 hours; stop at −250% ROE. A model refit every week on the last 56 days scores each entry signal by its chance of reaching +500% ROE; only the highest scores are traded.",
+    roi8_fan: "Big-win model paper (since 12/22). Short only. Once price has moved 20% in its favor, it exits on an 8% pullback from the best close. Stop at −125% ROE. Any position still open after 48 hours is closed. A model refit every week on the last 56 days scores each entry signal by its chance of reaching +500% ROE; only the highest scores are traded.",
+    roi8_stack: "Big-win model paper (since 12/22). Short only. Once price has moved 20% in its favor, it exits on an 8% pullback from the best close. Stop at −250% ROE. Any position still open after 48 hours is closed. A model refit every week on the last 56 days scores each entry signal by its chance of reaching +500% ROE; only the highest scores are traded.",
+    roi8_turn: "Big-win model paper (since 12/22). Short only. Once price has moved 20% in its favor, it exits on an 8% pullback from the best close. Stop at −250% ROE. Any position still open after 48 hours is closed. A model refit every week on the last 56 days scores each entry signal by its chance of reaching +500% ROE; only the highest scores are traded.",
   };
   const COLORS = ["#5B9DFF", "#4ADE9B", "#F5B46A", "#C084FC", "#F87171", "#22D3EE"];
   const cache = {};
@@ -106,7 +114,7 @@
       '</tbody></table></div><p class="mut small">5 or more engines on the same coin and side = crowded; 10 or more = very crowded. Margin is the posted margin of those open positions. Notional is margin × leverage. One move against it hits all of them at once.</p>';
   }
   function famTable(engs, el) {
-    const order = ["A", "C", "B", "B+", "D", "E"], big = {}, rows = order.map((f) => {
+    const order = ["A", "C", "B", "B+", "D", "E", "F"], big = {}, rows = order.map((f) => {
       const g = engs.filter((e) => e.family === f && !e.live); const b = g.reduce((a, e) => a + e.big_wins, 0); big[f] = b;
       return [f, g.length, g.filter((e) => e.net >= 1000).length, g.filter((e) => e.net >= 500 && e.net < 1000).length, g.filter((e) => e.net < 500).length, b, g.filter((e) => e.running).length];
     });

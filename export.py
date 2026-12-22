@@ -24,7 +24,7 @@ BIG = 500.0           # big win = position closed at +500 % ROE or more (one thr
 
 # Exit family = how the engine exits now (classified 12/15 09:04 UTC from each engine's last-7-day exit reasons).
 FAMILY_NAMES = {"A": "1-min 4-EMA break", "B": "5-min 4-EMA break", "B+": "5-min break + flip",
-                "C": "Partial TP + trail + timer", "D": "rev4 own exits", "E": "3R trail (since 12/14)", "-": "Unclassified"}
+                "C": "Partial TP + trail + timer", "D": "rev4 own exits", "E": "3R trail (since 12/14)", "F": "Big-win model, own exits", "-": "Unclassified"}
 FAMILY = {}
 for f, names in {
     "A": "winfollow_long4 hunter winfollow_ls6 adaptive_regime claude_atr_f grok_srx claude_srx hunter_ls hunter_jev winfollow_jev "
@@ -37,6 +37,7 @@ for f, names in {
     "B+": "gemini gemini_or gemini_mr gemini_sl30 chatgpt chatgpt_or chatgpt_eg qwen deepseek_eg",
     "D": "rev4_long_f rev4_srx rev4_night rev4_short rev4_short_or",
     "E": "hunter_early adaptive_follow adaptive_gravity gemini_h3 qwen_eg hunter_v2_r3",
+    "F": "roi8_h3 roi8_hunter roi8_thrust roi8_reclaim roi8_retest roi8_fan roi8_stack roi8_turn",   # 2026-12-22
 }.items():
     for n in names.split():
         FAMILY[n] = f

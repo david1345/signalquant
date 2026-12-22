@@ -101,6 +101,7 @@ PHRASES = [
     ("롱 장기보유", "long ride"),
     ("빠른수확 숏", "quick-harvest short"),
     ("숏만", "short only"),
+    ("롱만", "long only"),
     ("방향별 청산 롱숏", "different exits per side"),
     ("수익모양별", "payoff shapes"),
     ("제안", "proposed"),

@@ -8,7 +8,7 @@ import os, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "site")
-V = "20261221a"     # asset version for cache busting (2026-12-21 intro redesign)
+V = "20261222a"     # asset version for cache busting (2026-12-22 family F: big-win model papers)
 SITE = "https://signalquant.app"
 GA_ID = "G-T0TSWWYP2H"
 GA_TAG = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>'
@@ -265,7 +265,7 @@ PAGES["engines"] = console("engines", "Engines", "Every paper engine with how it
     '<th class="n sort" data-k="big_wins">Big wins</th><th class="n sort" data-k="days">Days</th><th class="n sort" data-k="pnl_7d">7 days</th></tr></thead><tbody id="tb"><tr><td colspan="11"><div class="empty">Loading…</div></td></tr></tbody></table></div>'
     '<p class="mut small">Entries / day = last 7 days. Big wins = positions closed at +500% ROE or more since start. Win rate counts positions (partial closes merged). '
     '7 days = realized over the last 7×24 hours: a large 7-day number is one good or bad week, not a reason to pick the engine — portfolio changes happen only at the 4-week review. Exit families: A 1-min 4-EMA · B 5-min 4-EMA · B+ 5-min + flip · '
-    'C partial take-profit + trail + timer · D rev4 own exits · E 3R trail (since 12/14).</p></section>')
+    'C partial take-profit + trail + timer · D rev4 own exits · E 3R trail (since 12/14) · F big-win model, own exits (since 12/22).</p></section>')
 
 # ------------------------------------------------------------------ engine detail
 PAGES["engine"] = console("engine", "Engine", "One engine: equity, exits, entry size, open positions, trades and changelog.",
@@ -397,6 +397,7 @@ PAGES["methodology"] = console("methodology", "Methodology", "How SignalQuant co
     '<tr><td><b>C</b></td><td>Partial take-profit, then a trailing stop and a time limit.</td></tr>'
     '<tr><td><b>D</b></td><td>rev4\'s own exits: price stop, 1-hour EMA20/50, 48-hour and range end, trail, flip.</td></tr>'
     '<tr><td><b>E</b></td><td>3R trail (since 12/14): R = 2× the 1-hour ATR; stop 1R, half off at +1.5R, runner trails 3R on longs and 1R on shorts; hard stop kept.</td></tr>'
+    '<tr><td><b>F</b></td><td>Big-win model (since 12/22): eight papers that trade only the signals a weekly-refit model rates most likely to reach +500% ROE. Each has its own exit (5-minute 4-EMA, EMA20, EMA50, 48-hour hold or an 8% pullback) and a stop at −125% or −250% ROE; see each engine\'s page. These eight book funding when a position closes.</td></tr>'
     '</tbody></table></div><p class="mut small">The family list is kept by hand: it was set on 12/15 from each engine\'s last 7 days of exit reasons and is updated when an engine\'s exit rule changes. '
     'A new engine shows as Unclassified until it is added. Records include results earned under earlier exits.</p></section>'
     '<section class="card"><h2>Brakes, floor and top-up</h2><div class="tw"><table class="t"><thead><tr><th>Rule</th><th>Trigger</th><th>Effect</th><th>Ends</th></tr></thead><tbody>'
