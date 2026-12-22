@@ -11,7 +11,19 @@ OUT = os.path.join(HERE, "site")
 V = "20261222a"     # asset version for cache busting (2026-12-22 family F: big-win model papers)
 SITE = "https://signalquant.app"
 GA_ID = "G-T0TSWWYP2H"
-GA_TAG = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>'
+# Operator opt-out: open any page once with ?me=1 and this browser is no longer counted (?me=0 counts it again).
+GA_OFF = ('<script>(function(){var m=null,ok=false,off=false;try{m=new URLSearchParams(location.search).get("me");'
+          'if(m==="1")localStorage.setItem("sq_me","1");if(m==="0")localStorage.removeItem("sq_me");'
+          'off=localStorage.getItem("sq_me")==="1";ok=true}catch(e){}'
+          f'if(off||m==="1")window["ga-disable-{GA_ID}"]=true;'
+          'if(m!=="1"&&m!=="0")return;'
+          'function show(){var d=document.createElement("div"),b=document.createElement("button");d.id="sq-me";d.setAttribute("role","status");'
+          'd.style.cssText="position:fixed;left:0;right:0;top:0;z-index:9999;background:"+(ok?"#4ADE9B":"#F87171")+";color:#0A0F1C;padding:18px 20px;font:600 18px/1.4 Inter,sans-serif;text-align:center";'
+          'd.textContent=!ok?"This browser blocks site storage, so the setting could not be saved.":off?"Done: this browser is no longer counted in Analytics.":"This browser is counted in Analytics again.";'
+          'b.textContent="Close";b.style.cssText="margin-left:16px;padding:6px 14px;border:0;border-radius:8px;background:#0A0F1C;color:#fff;font:inherit;font-size:15px;cursor:pointer";'
+          'b.onclick=function(){d.remove()};d.appendChild(b);document.body.appendChild(d)}'
+          'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",show);else show()})();</script>')
+GA_TAG = (GA_OFF + f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>'
           '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
           f'gtag("js",new Date());gtag("config","{GA_ID}");</script>')
 
