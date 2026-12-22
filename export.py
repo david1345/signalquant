@@ -42,6 +42,18 @@ for f, names in {
     for n in names.split():
         FAMILY[n] = f
 
+# Hand-written English subtitles where the phrase list garbles the operator's Korean label.
+LABEL_EN = {
+    "roi8_h3": "H3 signals, long only · 5-minute 4-EMA exit · stop −125% ROE · 2.5% of balance × 6 slots",
+    "roi8_hunter": "Hunter signals, long only · 5-minute 4-EMA exit · stop −125% ROE · 2.5% of balance × 6 slots",
+    "roi8_thrust": "Thrust signals, long and short · EMA50 exit · stop −125% ROE · 2.5% of balance × 6 slots",
+    "roi8_reclaim": "Reclaim signals, long only · EMA20 two-close exit · stop −125% ROE · 2.5% of balance × 6 slots",
+    "roi8_retest": "Retest signals, short only · 48-hour hold · stop −250% ROE · 2.5% of balance × 6 slots",
+    "roi8_fan": "Fan signals, short only · 8% pullback exit · stop −125% ROE · 2.5% of balance × 6 slots",
+    "roi8_stack": "Stack signals, short only · 8% pullback exit · stop −250% ROE · 2.5% of balance × 6 slots",
+    "roi8_turn": "Turn signals, short only · 8% pullback exit · stop −250% ROE · 2.5% of balance × 6 slots",
+}
+
 
 def get(path, timeout=120):
     with urllib.request.urlopen(API + path, timeout=timeout) as r:
@@ -190,7 +202,7 @@ def export():
                         margin=round(p["margin"], 2),
                         stake_pct=stake_pct(p["margin"], p["entry_ts"]))
         pos_no = {id(p): i + 1 for i, p in enumerate(ps)}
-        detail = dict(row, label=d.get("engine_label") or e, peak=d.get("peak"), start_equity=d.get("start_equity"),
+        detail = dict(row, label=LABEL_EN.get(e) or d.get("engine_label") or e, peak=d.get("peak"), start_equity=d.get("start_equity"),
                       exit_mode=d.get("exit_mode"), entry_size=es, changes=(d.get("changes") or {}).get("items", [])[:40],
                       deposits_list=deps if isinstance(deps, list) else [], curve=curve,
                       big_list=[trade_dict(p, pos_no[id(p)]) for p in sorted(big, key=lambda p: -p["exit_ts"])],
