@@ -344,8 +344,15 @@ def run(S, E, P, M, L):
         det = "".join(f"<li>{esc(x)}</li>" for x in ((d.get("exit_mode") or {}).get("detail") or []) + ((d.get("entry_size") or {}).get("detail") or [])) or "<li class='mut'>No detail</li>"
         def _px(v):
             return "—" if v is None else "$" + format(float(v), ".4g")
-        def _chart(t):
+        def _chart(t, open_pos=False):
             from urllib.parse import urlencode
+            if open_pos:
+                return "chart.html?" + urlencode(dict(engine=d["engine"], symbol=t["symbol"], side=t["side"], open=1,
+                    entry_ts=t.get("entry_ts") or "",
+                    entry_price=t.get("entry_price") if t.get("entry_price") is not None else "",
+                    pnl=t.get("pnl"), roi=t.get("roi"), lev=t.get("lev") or "", kind=t.get("kind") or "", entry_reason=t.get("entry_reason") or "",
+                    hold_h=t.get("hold_h") if t.get("hold_h") is not None else "", margin=t.get("margin") if t.get("margin") is not None else "",
+                    stake_pct=t.get("stake_pct") if t.get("stake_pct") is not None else ""))
             return "chart.html?" + urlencode(dict(engine=d["engine"], symbol=t["symbol"], side=t["side"],
                 entry_ts=t.get("entry_ts") or "", exit_ts=t.get("exit_ts") or "",
                 entry_price=t.get("entry_price") if t.get("entry_price") is not None else "",
@@ -353,6 +360,10 @@ def run(S, E, P, M, L):
                 pnl=t["pnl"], roi=t["roi"], lev=t.get("lev") or "", reason=t.get("reason") or "", kind=t.get("kind") or "", entry_reason=t.get("entry_reason") or "",
                 hold_h=t.get("hold_h") if t.get("hold_h") is not None else "", margin=t.get("margin") if t.get("margin") is not None else "",
                 stake_pct=t.get("stake_pct") if t.get("stake_pct") is not None else "", no=t.get("no") or ""))
+        def _pill(t, label, open_pos=False):
+            return (f'<a href="{esc(_chart(t, open_pos))}" style="display:inline-block;padding:2px 8px;border:1px solid '
+                    + ("rgba(91,157,255,.55);background:rgba(91,157,255,.12);color:#5B9DFF" if str(t["side"]).upper().startswith("L") else "rgba(229,72,77,.55);background:rgba(229,72,77,.12);color:#ff7a7e")
+                    + f';border-radius:6px;font-weight:600;text-decoration:none">{esc(label)}</a>')
         tr = table([("#", 0), ("Coin", 0), ("Side", 0), ("Stake", 1), ("Lev", 1), ("Entered (UTC)", 0), ("Closed (UTC)", 0), ("Hold", 1), ("Entry", 1), ("Exit", 1), ("P&amp;L (ROI)", 1), ("Exit reason", 0)],
                    ["<tr>" + td(str(t.get("no") or ""), "#") +
                     td(f'<a href="{esc(_chart(t))}" style="display:inline-block;padding:2px 8px;border:1px solid ' + ("rgba(91,157,255,.55);background:rgba(91,157,255,.12);color:#5B9DFF" if str(t["side"]).upper().startswith("L") else "rgba(229,72,77,.55);background:rgba(229,72,77,.12);color:#ff7a7e") + f';border-radius:6px;font-weight:600;text-decoration:none">{esc(t["symbol"])}</a>' + (f' <span class="mut small">{t["parts"]} parts</span>' if t["parts"] > 1 else ""), first=True) + td(side(t["side"]), "Side") +
@@ -370,7 +381,15 @@ def run(S, E, P, M, L):
                        td(f'{b["hold_h"]}h', "Hold", n=True) + td(usd(b["pnl"], True), "P&L", n=True, c="up") + td(pct(b["roi"], 0, True), "ROE", n=True, c="up") + "</tr>" for b in bl[:8]])
                 + (f'<p class="mut small">Showing 8 of {len(bl)}.</p>' if len(bl) > 8 else "")
                 ) if bl else '<div class="empty">No position has closed at +500% ROE yet</div>'
+        op = d.get("open") or []
+        open_tab = (table([("Coin", 0), ("Side", 0), ("Entered", 0), ("Lev", 1), ("Margin", 1), ("Entry", 1), ("Now", 1), ("Stop", 1), ("P&amp;L", 1), ("ROE", 1)],
+                      ["<tr>" + td(_pill(o, o["symbol"], True), first=True) + td(side(o["side"]), "Side") + td(hm(o["entry"]), "Entered") +
+                       td(f'{o["lev"]}x' if o.get("lev") else "—", "Lev", n=True) + td(usd(o.get("margin")), "Margin", n=True) +
+                       td(_px(o.get("entry_price")), "Entry", n=True) + td(_px(o.get("price")), "Now", n=True) +
+                       td(_px(o.get("stop")), "Stop", n=True) + td(usd(o.get("pnl"), True), "P&L", n=True, c=cls(o.get("pnl") or 0)) +
+                       td(pct(o.get("roi"), 0, True), "ROE", n=True, c=cls(o.get("roi") or 0)) + "</tr>" for o in op])
+                    + '<p class="mut small">Open positions. Click a coin to see it on a chart (entry only, no exit yet).</p>') if op else ""
         curve = line_svg([("#5B9DFF", d.get("curve") or [])], d.get("start_equity") or 1000, "Equity")
-        s = fill("engine", binds, {"curve": curve, "bigs": bigs, "exitd": det, "tabc": tr + '<p class="mut small">Latest 50 positions shown before scripts run; the Trades tab lists 150.</p>'}, PILL)
+        s = fill("engine", binds, {"curve": curve, "bigs": bigs, "exitd": det, "tabc": open_tab + tr + '<p class="mut small">Latest 50 positions shown before scripts run; the Trades tab lists 150.</p>'}, PILL)
         s = s.replace('<body data-page="engine">', f'<body data-page="engine" data-engine="{esc(e["engine"])}">', 1).replace("<title>SignalQuant — Engine</title>", f'<title>SignalQuant — {esc(e["engine"])}</title>', 1)
         write(f'engine-{e["engine"]}.html', s)

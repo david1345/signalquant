@@ -51,7 +51,7 @@ body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;over
 <div id="wrap"><div id="chart"></div><div id="ohlc"></div></div>
 <div id="rsiwrap"><div id="rsi"></div><div id="rsilabel"><b>RSI 14</b> <b id="rsival"></b> <span>SMA</span> <b class="sma" id="rsismaval"></b></div></div>
 <div class="foot">
-  <span class="legend"><span style="color:#f5c542">— EMA 20</span><span style="color:#f08c3a">— EMA 50</span><span style="color:#5bc8d8">— EMA 100</span><span style="color:#e8ecf4">— EMA 200</span><span style="color:#5B9DFF">┊ Entry</span><span style="color:#e5484d">┊ Exit</span></span>
+  <span class="legend"><span style="color:#f5c542">— EMA 20</span><span style="color:#f08c3a">— EMA 50</span><span style="color:#5bc8d8">— EMA 100</span><span style="color:#e8ecf4">— EMA 200</span><span style="color:#5B9DFF">┊ Entry</span><span id="legend-exit" style="color:#e5484d">┊ Exit</span></span>
   <span id="note">Loading candles…</span>
   <span style="margin-left:auto"><a href="https://www.tradingview.com/lightweight-charts/" rel="noopener">Lightweight Charts™</a> (Apache 2.0) · All times UTC</span>
 </div>
@@ -61,12 +61,14 @@ body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;over
 const q=new URLSearchParams(location.search);
 const symbol=q.get("symbol")||"", side=(q.get("side")||"").toUpperCase();
 const entryTs=+q.get("entry_ts")||0, exitTs=+q.get("exit_ts")||0;
+const isOpen=q.get("open")==="1"||!exitTs;
 const entryPx=parseFloat(q.get("entry_price")), exitPx=parseFloat(q.get("exit_price"));
 const engine=q.get("engine")||"", pnl=parseFloat(q.get("pnl")), roi=parseFloat(q.get("roi"));
 const lev=q.get("lev"), kind=q.get("kind")||"", reason=q.get("reason")||"";
 const entryReason=q.get("entry_reason")||"";
 const exitReasonShort=reason.split(" (")[0].trim();
-const holdH=parseFloat(q.get("hold_h")), tradeNo=q.get("no");
+let holdH=parseFloat(q.get("hold_h")); const tradeNo=q.get("no");
+if(isOpen&&!isFinite(holdH)&&entryTs) holdH=(Date.now()/1000-entryTs)/3600;
 const long=side.startsWith("L");
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const fmtShort=ts=>new Date(ts*1000).toISOString().slice(5,16).replace("T"," ");
@@ -90,9 +92,12 @@ document.getElementById("lev").textContent=lev?"(x"+lev+")":"";
 document.getElementById("badges").innerHTML=
   '<span class="badge '+(long?"long":"short")+'">'+esc(side||"—")+'</span> '+
   (engine?'<span class="badge plain">'+esc(engine.toUpperCase())+'</span> ':"")+
+  (isOpen?'<span class="badge" style="background:rgba(46,189,133,.18);color:#2ebd85">OPEN</span> ':"")+
   (tradeNo?'<span class="badge plain">#'+esc(tradeNo)+'</span>':"");
+if(isOpen){ const le=document.getElementById("legend-exit"); if(le) le.style.display="none";
+  document.title="SignalQuant — Open position chart"; }
 document.getElementById("right").innerHTML=
-  (isFinite(roi)?'ROI <b class="'+(roi>=0?"pos":"neg")+'">'+(roi>=0?"+":"")+roi.toFixed(1)+'%</b> ':"")+
+  (isFinite(roi)?(isOpen?"uROI ":"ROI ")+'<b class="'+(roi>=0?"pos":"neg")+'">'+(roi>=0?"+":"")+roi.toFixed(1)+'%</b> ':"")+
   (isFinite(pnl)?'<b class="'+(pnl>=0?"pos":"neg")+'">'+(pnl>=0?"+$":"−$")+Math.abs(pnl).toFixed(2)+'</b> ':"")+
   (isFinite(holdH)?'<span class="hold">· Hold '+fmtHold(holdH)+'</span>':"");
 
@@ -210,7 +215,8 @@ async function load(){
   const seq=++loadSeq, cfg=TF[tf];
   document.querySelectorAll("#tf button").forEach(b=>b.classList.toggle("on",b.dataset.tf===tf));
   document.getElementById("note").textContent="Loading "+tf+"m candles…";
-  const startMs=(entryTs-cfg.warmupH*3600)*1000, endMs=(exitTs+cfg.afterH*3600)*1000;
+  const startMs=(entryTs-cfg.warmupH*3600)*1000;
+  const endMs=isOpen?Date.now():(exitTs+cfg.afterH*3600)*1000;
   let candles,src="Bybit";
   try{ candles=await bybit(cfg,startMs,endMs); }
   catch(e){ candles=await binance(cfg,startMs,endMs); src="Binance (spot fallback)"; }
@@ -251,14 +257,13 @@ async function load(){
     color:c.close>=c.open?"rgba(46,189,133,.45)":"rgba(229,72,77,.45)"})));
   const snap=ts=>{let best=candles[0].time;for(const c of candles){if(Math.abs(c.time-ts)<Math.abs(best-ts))best=c.time;}return best;};
   const exitColor=isFinite(pnl)&&pnl>=0?"#2ebd85":"#e5484d";
-  cs.setMarkers([
-    {time:snap(entryTs),position:long?"belowBar":"aboveBar",color:"#5B9DFF",shape:long?"arrowUp":"arrowDown",text:"Entry "+fmtShort(entryTs).replace("-","/")},
-    {time:snap(exitTs),position:long?"aboveBar":"belowBar",color:exitColor,shape:"circle",text:"Exit "+fmtShort(exitTs).replace("-","/")}
-  ].sort((a,b)=>a.time-b.time));
+  const markers=[{time:snap(entryTs),position:long?"belowBar":"aboveBar",color:"#5B9DFF",shape:long?"arrowUp":"arrowDown",text:"Entry "+fmtShort(entryTs).replace("-","/")}];
+  if(!isOpen) markers.push({time:snap(exitTs),position:long?"aboveBar":"belowBar",color:exitColor,shape:"circle",text:"Exit "+fmtShort(exitTs).replace("-","/")});
+  cs.setMarkers(markers.sort((a,b)=>a.time-b.time));
   cs.attachPrimitive(verticalLine(snap(entryTs),"#5B9DFF","Entry @ "+fmtPx(entryPx),entryReason||kind,"entry",entryPx,!long));
-  cs.attachPrimitive(verticalLine(snap(exitTs),exitColor,"Exit @ "+fmtPx(exitPx),exitReasonShort,"exit",exitPx,long));
+  if(!isOpen) cs.attachPrimitive(verticalLine(snap(exitTs),exitColor,"Exit @ "+fmtPx(exitPx),exitReasonShort,"exit",exitPx,long));
   if(isFinite(entryPx)) cs.createPriceLine({price:entryPx,color:"#5B9DFF",lineWidth:1,lineStyle:2,title:"Entry"});
-  if(isFinite(exitPx)) cs.createPriceLine({price:exitPx,color:exitColor,lineWidth:1,lineStyle:2,title:"Exit"});
+  if(!isOpen&&isFinite(exitPx)) cs.createPriceLine({price:exitPx,color:exitColor,lineWidth:1,lineStyle:2,title:"Exit"});
 
   rsiChart=LightweightCharts.createChart(document.getElementById("rsi"),
     Object.assign({},baseOpts,{timeScale:timeScaleOpts}));
@@ -319,7 +324,8 @@ async function load(){
   });
 
   const from=Math.max(candles[0].time,entryTs-cfg.zoomH*3600);
-  const to=Math.min(candles[candles.length-1].time,exitTs+cfg.zoomH*3600);
+  const to=isOpen?candles[candles.length-1].time
+                 :Math.min(candles[candles.length-1].time,exitTs+cfg.zoomH*3600);
   chart.timeScale().setVisibleRange({from,to});
   const lr=chart.timeScale().getVisibleLogicalRange();
   if(lr){ rsiChart.timeScale().applyOptions({barSpacing:chart.timeScale().options().barSpacing,

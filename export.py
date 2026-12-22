@@ -176,6 +176,10 @@ def export():
         if len(curve) > 400:
             k = len(curve) / 400; curve = [curve[int(i * k)] for i in range(400)] + [curve[-1]]
         curve.append([int(now), round(eq, 2)])
+        def stake_pct(margin, entry_ts):
+            return round(margin / max(float(d.get("start_equity") or 1000.0)
+                + sum(float(x.get("amount") or 0) for x in (deps if isinstance(deps, list) else []) if int(x.get("ts") or 0) <= entry_ts)
+                + sum(q["pnl"] for q in ps if q["exit_ts"] <= entry_ts), 1.0) * 100, 2)
         def trade_dict(p, no):
             return dict(no=no, symbol=p["symbol"], side=p["side"], entry=wpg(p["entry_ts"]), exit=wpg(p["exit_ts"]),
                         entry_ts=p["entry_ts"], exit_ts=p["exit_ts"],
@@ -183,17 +187,19 @@ def export():
                         roi=round(p["roi"], 1), parts=p["n"], reason=p["reason"], kind=p["kind"], entry_reason=p.get("entry_reason", ""),
                         entry_price=p.get("entry_price"), exit_price=p.get("exit_price"),
                         margin=round(p["margin"], 2),
-                        stake_pct=round(p["margin"] / max(float(d.get("start_equity") or 1000.0)
-                            + sum(float(x.get("amount") or 0) for x in (deps if isinstance(deps, list) else []) if int(x.get("ts") or 0) <= p["entry_ts"])
-                            + sum(q["pnl"] for q in ps if q["exit_ts"] <= p["entry_ts"]), 1.0) * 100, 2))
+                        stake_pct=stake_pct(p["margin"], p["entry_ts"]))
         pos_no = {id(p): i + 1 for i, p in enumerate(ps)}
         detail = dict(row, label=d.get("engine_label") or e, peak=d.get("peak"), start_equity=d.get("start_equity"),
                       exit_mode=d.get("exit_mode"), entry_size=es, changes=(d.get("changes") or {}).get("items", [])[:40],
                       deposits_list=deps if isinstance(deps, list) else [], curve=curve,
                       big_list=[trade_dict(p, pos_no[id(p)]) for p in sorted(big, key=lambda p: -p["exit_ts"])],
-                      open=[dict(symbol=o.get("symbol"), side=o.get("side"), entry=wpg(o.get("entry_ts")), lev=o.get("leverage"),
+                      open=[dict(symbol=o.get("symbol"), side=o.get("side"), entry=wpg(o.get("entry_ts")),
+                                 entry_ts=int(float(o.get("entry_ts") or 0)), lev=o.get("leverage"),
                                  margin=o.get("margin"), entry_price=o.get("entry_price"), price=o.get("current_price"),
-                                 stop=o.get("stop_price"), pnl=o.get("unrealized_pnl"), roi=o.get("unrealized_roi"), kind=o.get("entry_kind"))
+                                 stop=o.get("stop_price"), pnl=o.get("unrealized_pnl"), roi=o.get("unrealized_roi"),
+                                 kind=o.get("entry_kind"), entry_reason=entry_reason_of(o),
+                                 hold_h=round((now - float(o.get("entry_ts") or now)) / 3600, 1),
+                                 stake_pct=stake_pct(float(o.get("margin") or 0), int(float(o.get("entry_ts") or 0))))
                             for o in opens],
                       trades=[trade_dict(p, pos_no[id(p)]) for p in reversed(ps[-300:])])
         json.dump(public(detail), open(os.path.join(OUT, "engine", e + ".json.tmp"), "w"), ensure_ascii=False)
