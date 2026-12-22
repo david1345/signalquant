@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0A0F1C">
 <title>SignalQuant — Trade chart</title><meta name="description" content="One paper trade on a 1/5/15-minute chart: entry, exit, 4 EMA (20/50/100/200), volume and RSI.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/nexus.css?v=20261221a">
+<link rel="stylesheet" href="assets/nexus.css?v=20261221o">
 <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <style>
 html,body{height:100%}
@@ -34,6 +34,42 @@ body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;over
   body{overflow:auto;height:auto}
   #wrap{flex:none;height:52vh;min-height:300px}
   #rsiwrap{flex:none;height:20vh;min-height:120px}
+  .topbar .right .hold{display:none}
+}
+@media(orientation:landscape) and (max-height:500px){
+  body{overflow:hidden;height:100dvh}
+  .topbar{flex-basis:36px;gap:7px;padding:0 10px}
+  .tf button{padding:4px 12px;min-height:30px}
+  #rsiwrap{flex:0 0 24vh;min-height:84px;max-height:120px}
+  .foot{flex-basis:20px}
+  .topbar .right .hold{display:none}
+}
+@media(max-width:480px){
+  .topbar{gap:6px;padding:0 8px}
+  .tf button{padding:6px 12px;min-height:36px}
+}
+
+/* mobile pass 2: never cut topbar/foot, landscape up to 600px height */
+.topbar{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.topbar::-webkit-scrollbar{display:none}
+.topbar>*{flex:none}
+.foot{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.foot::-webkit-scrollbar{display:none}
+.foot>*{flex:none}
+@media(max-width:640px) and (orientation:portrait){
+  .topbar{flex-basis:auto;min-height:42px;flex-wrap:wrap;white-space:normal;padding:6px 8px;row-gap:4px}
+  .topbar .right{margin-left:0}
+  #wrap{height:48svh;min-height:280px}
+  #rsiwrap{height:18svh;min-height:110px}
+  .foot{flex-basis:auto;min-height:24px;flex-wrap:wrap;white-space:normal;padding:4px 8px;row-gap:2px}
+}
+@media(orientation:landscape) and (max-height:600px){
+  body{overflow:hidden;height:100vh;height:100svh;height:100dvh}
+  .topbar{flex-basis:36px;min-height:36px;flex-wrap:nowrap;white-space:nowrap;gap:7px;padding:0 10px}
+  .tf button{padding:4px 12px;min-height:30px}
+  #wrap{flex:1 1 auto;height:auto;min-height:0}
+  #rsiwrap{flex:0 0 24svh;min-height:76px;max-height:120px;height:auto}
+  .foot{flex-basis:20px;min-height:20px;flex-wrap:nowrap;white-space:nowrap}
   .topbar .right .hold{display:none}
 }
 </style></head>

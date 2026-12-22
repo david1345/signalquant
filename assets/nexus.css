@@ -169,3 +169,121 @@ details.ix-more[open]>summary{margin-bottom:10px}
  .ix-hero .ctl{gap:8px}
  .ix-hero .ctl .btn{min-height:44px}
 }
+
+/* 2026-12-21 mobile pass: no sideways overflow, landscape phones, tap targets */
+html,body{overflow-x:hidden;max-width:100%}
+img,svg,canvas,video{max-width:100%;height:auto}
+pre{overflow-x:auto;max-width:100%}
+.card,.kpi,.step{min-width:0;overflow-wrap:break-word}
+.tw{max-width:100%}
+table.t td a{display:inline-flex;align-items:center;min-height:32px}
+@media (max-width:480px){
+ main.c{padding:14px 12px 40px;gap:14px}
+ .wrap{padding:0 12px}
+ .top-in{padding:6px 12px;gap:6px}
+ .logo{font-size:16px;min-height:40px}
+ .pills{font-size:11px}
+ .pill{padding:4px 8px}
+ main.c .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .kpi{padding:10px 12px}
+ .kpi .v{font-size:17px}
+ .kpi .l{font-size:12px}
+ h1{font-size:23px}h2{font-size:17px}
+ .card{padding:12px}
+ table.t.cards td{padding:4px 0}
+ .pubnav a{min-height:42px;padding:0 2px}
+ .side a{min-height:42px}
+ .btn{min-height:44px}
+}
+/* landscape phones: short height, wide width — desktop sidebar/table layout must not apply */
+@media (orientation:landscape) and (max-height:500px){
+ .shell{flex-direction:column;width:100%;overflow-x:hidden;min-height:0}
+ .side{flex:none;width:100%;max-width:100vw;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:4px 12px;gap:6px;position:static}
+ .side .grp{display:none}
+ .side a{white-space:nowrap;min-height:38px;flex:none}
+ main.c{width:100%;max-width:100vw;padding:12px 16px 32px;gap:12px}
+ .top{position:static}
+ .top-in{padding:4px 16px;gap:6px}
+ .logo{min-height:36px;font-size:16px}
+ .pills .hide-m{display:none}
+ .pubnav{flex-wrap:nowrap;overflow-x:auto;max-width:100%}
+ .pubnav a{white-space:nowrap;flex:none;min-height:36px}
+ .hero,.ix-hero{padding:16px 0 8px;gap:10px}
+ .hero h1,.ix-hero h1{font-size:clamp(24px,5vw,34px)}
+ .sec{padding:16px 0}
+ main.c .grid{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:8px}
+ .kpi{padding:8px 12px}.kpi .v{font-size:18px}
+ .card{padding:12px}
+ .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ table.t{font-size:13px}
+ table.t th,table.t td{padding:6px 7px}
+ footer.f{padding:14px 16px}
+}
+
+/* 2026-12-21 mobile pass 2: portrait text cut + landscape robustness (must stay last) */
+html,body{overflow-x:clip}
+.wrap,main.c,.card,.kpi,.step,.tw{max-width:100%}
+.top-in{max-width:100%}
+.pubnav{min-width:0}
+h1,h2,h3,p,.lead,.ix-key,.note,summary{overflow-wrap:break-word}
+@media (max-width:860px){
+ table.t.cards td{white-space:normal}
+ table.t.cards td.n{white-space:normal;overflow-wrap:anywhere}
+ table.t.cards td::before{flex:0 0 34%;padding-right:10px}
+ table.t.cards td>*{min-width:0}
+ .tag,.pill{white-space:normal}
+ .pills{max-width:100%}
+ .ctl>*{min-width:0;max-width:100%}
+ .seg{max-width:100%;overflow-x:auto}
+ .grid,.grid2,.steps{min-width:0}
+ .kpi .v{overflow-wrap:anywhere}
+}
+@media (max-width:480px){
+ .eyebrow{letter-spacing:.06em;overflow-wrap:anywhere}
+ .ix-cards .big,.big{overflow-wrap:anywhere}
+ table.t.cards td::before{flex-basis:38%}
+}
+/* wider net: landscape phones/tablets with browser chrome can report up to ~600px height */
+@media (orientation:landscape) and (max-height:600px) and (max-width:1024px){
+ .shell{flex-direction:column;width:100%;overflow-x:clip;min-height:0}
+ .side{flex:none;width:100%;max-width:100vw;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:4px 12px;gap:6px;position:static}
+ .side .grp{display:none}
+ .side a{white-space:nowrap;min-height:38px;flex:none}
+ main.c{width:100%;max-width:100vw;padding:12px 16px 32px;gap:12px}
+ .top{position:static}
+ .top-in{padding:4px 16px;gap:6px;flex-wrap:nowrap}
+ .logo{min-height:36px;font-size:16px;flex:none}
+ .pills .hide-m{display:none}
+ .pubnav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;min-width:0}
+ .pubnav a{white-space:nowrap;flex:none;min-height:36px}
+ .hero,.ix-hero{padding:16px 0 8px;gap:10px}
+ .hero h1,.ix-hero h1{font-size:clamp(24px,5vw,34px)}
+ .hero h1 br,.ix-hero h1 br{display:none}
+ .sec{padding:16px 0}
+ main.c .grid{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:8px}
+ .grid2{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+ .kpi{padding:8px 12px}.kpi .v{font-size:18px}
+ .card{padding:12px}
+ .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+ table.t{font-size:13px}
+ table.t th,table.t td{padding:6px 7px}
+ table.t.cards thead{display:table-header-group}
+ table.t.cards,table.t.cards tbody{display:table;width:100%}
+ table.t.cards tr{display:table-row;border:0;margin:0;padding:0;background:none}
+ table.t.cards td{display:table-cell;width:auto;border-bottom:1px solid var(--line);padding:6px 7px;text-align:left}
+ table.t.cards td.n{text-align:right;white-space:nowrap}
+ table.t.cards td::before{content:none}
+ footer.f{padding:14px 16px}
+}
+
+/* 2026-12-21 mobile pass 3: landscape tables must scroll, never squeeze (must stay last) */
+@media (orientation:landscape) and (max-height:600px) and (max-width:1024px){
+ .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+ table.t,table.t.cards{display:table;width:max-content;min-width:100%}
+ table.t.cards{min-width:640px}
+ table.t th,table.t td,
+ table.t.cards th,table.t.cards td,table.t.cards td.n,table.t.cards td.first{
+  white-space:nowrap;overflow-wrap:normal;word-break:normal;min-width:0}
+ table.t td a,table.t.cards td a{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+ table.t .tag,table.t .pill{white-space:nowrap}
+}
