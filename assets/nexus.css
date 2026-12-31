@@ -287,3 +287,9 @@ h1,h2,h3,p,.lead,.ix-key,.note,summary{overflow-wrap:break-word}
  table.t td a,table.t.cards td a{white-space:nowrap;overflow-wrap:normal;word-break:normal}
  table.t .tag,table.t .pill{white-space:nowrap}
 }
+
+/* engine name links: boxed so they read as tappable (2026-12-22) */
+a.eng-link{display:inline-block;padding:2px 8px;border:1px solid rgba(143,184,255,.45);background:rgba(91,157,255,.10);border-radius:6px;font-weight:600;text-decoration:none;white-space:nowrap}
+a.eng-link:hover{border-color:rgba(143,184,255,.8);background:rgba(91,157,255,.18);color:#C2D8FF}
+a.eng-link.dead{border-color:rgba(148,163,184,.35);background:rgba(100,116,139,.16);color:#94A3B8}
+a.eng-link.dead:hover{border-color:rgba(148,163,184,.6);background:rgba(100,116,139,.25);color:#CBD5E1}

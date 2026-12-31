@@ -24,20 +24,28 @@ BIG = 500.0           # big win = position closed at +500 % ROE or more (one thr
 
 # Exit family = how the engine exits now (classified 12/15 09:04 UTC from each engine's last-7-day exit reasons).
 FAMILY_NAMES = {"A": "1-min 4-EMA break", "B": "5-min 4-EMA break", "B+": "5-min break + flip",
-                "C": "Partial TP + trail + timer", "D": "rev4 own exits", "E": "3R trail (since 12/14)", "F": "Big-win model, own exits", "-": "Unclassified"}
+                "C": "Partial TP + trail + timer", "D": "rev4 own exits", "E": "3R trail (since 12/14)", "F": "Big-win model, own exits",
+                "G": "Chart-pattern match", "H": "Fixed stop, target or time limit", "-": "Unclassified"}
 FAMILY = {}
 for f, names in {
-    "A": "winfollow_long4 hunter winfollow_ls6 adaptive_regime claude_atr_f grok_srx claude_srx hunter_ls hunter_jev winfollow_jev "
+    "A": "grok claude claude_atr claude_pt75 claude_srx_late grok_late hunter_full1 hunter_re sf_hunter_cap25 winfollow_jev_pt75 "
+         "winfollow_long4 hunter winfollow_ls6 adaptive_regime claude_atr_f grok_srx claude_srx hunter_ls hunter_jev winfollow_jev "
          "winfollow_long4_flip winfollow_ls6_flip winfollow_ls6_dx winfollow_short6 winfollow_long4_sl30 m5m1_al20 rev4_short_filt "
          "rev4_short_align grok_atr",
-    "C": "hunter_v2_eg hunter_v2 duet duet_pre15 duet_pre25 duet_pre25s5 duet_pre25t3 combo_c2_hunt combo_c3_wins combo_c4_reg "
+    "C": "hunter_ls_lb hunter_v2_eg_open combo_c5_rev4_20m cursor3_or_rng sf_cursor3_p72 hunter_v2_eg hunter_v2 duet duet_pre15 duet_pre25 duet_pre25s5 duet_pre25t3 combo_c2_hunt combo_c3_wins combo_c4_reg "
          "combo_c5_rev4 combo_c6_ignfan cursor3 cursor3_sl30 cursor3_h3 cursor3_mr cursor3_or cursor_nolong",
-    "B": "m5m1_glc10 m5m1_gs0 m5m1_gs150 m5m1_gs20 m5m1_gl20 m5m1_gl150 m5m1_al150 m5m1_almax m5m1_gsmax ai5_sentinel ai5_tiered "
+    "B": "m5m1_gs3f m5m1_gs3x m5m1_gs3s m5m1_glc10_late m5m1_al20_x50 winfollow_long4_m5 follow_lb muse cursor2_x50 cursor2_rng "
+         "sf_cursor_p72 ai5_sentinel_vol ai5_pulseguard_vol m5m1_glc10 m5m1_gs0 m5m1_gs150 m5m1_gs20 m5m1_gl20 m5m1_gl150 m5m1_al150 m5m1_almax m5m1_gsmax ai5_sentinel ai5_tiered "
          "ai5_apex ai5_pulseguard ai5_newmom combo_c1_winls follow_eg cursor2 cursor adaptive_auto ladder ladder_rev",
-    "B+": "gemini gemini_or gemini_mr gemini_sl30 chatgpt chatgpt_or chatgpt_eg qwen deepseek_eg",
-    "D": "rev4_long_f rev4_srx rev4_night rev4_short rev4_short_or",
-    "E": "hunter_early adaptive_follow adaptive_gravity gemini_h3 qwen_eg hunter_v2_r3",
-    "F": "roi8_h3 roi8_hunter roi8_thrust roi8_reclaim roi8_retest roi8_fan roi8_stack roi8_turn",   # 2026-12-22
+    "B+": "deepseek deepseek_pb deepseek_eg_short gemini_lb gemini_mr_pt75 gemini_or_rng sf_gemini_p36 chatgpt_lb chatgpt_pt75 qwen_lb qwen_pt75 "
+          "gemini gemini_or gemini_mr gemini_sl30 chatgpt chatgpt_or chatgpt_eg qwen deepseek_eg",
+    "D": "rev4_long rev4_srx_rng sf_rev4_long_f_cap25 sf_rev4_short_p36 rev4_long_f rev4_srx rev4_night rev4_short rev4_short_or",
+    "E": "gravity_pt75 qwen_eg_x50 sf_follow_p72 hunter_early adaptive_follow adaptive_gravity gemini_h3 qwen_eg hunter_v2_r3",
+    "F": "roi8_h3 roi8_hunter roi8_thrust roi8_reclaim roi8_retest roi8_fan roi8_stack roi8_turn "
+         "roi8_h3_vol roi8_hunter_vol roi8_turn_vol roi8_turn_six roi8_h3_plus roi8_hunter_plus roi8_reclaim_plus roi8_thrust_plus roi8_turn_plus",
+    "G": "sf_fractal_free6 sf_fractal_long6 sf_fractal_short6 sf_fractal_short6b sf_fractal_short6b_tp500 sf_fractal_short6b_up100 "
+         "sf_fractal_long3short3 sf_fractal_long3short3_tp500 sf_fractal_ema20m sf_fractal_ema20m_c175 sf_fractal_ema20m_p175 sf_fractal_own6",
+    "H": "sf_m5m1_al20 sf_cursor3_or sf_rev4_short_filt sf_follow_eg sf_trend_persist sf_trend_rebound sf_trend_rebound_vol sf_trend_rebound_six sf_popshort",
 }.items():
     for n in names.split():
         FAMILY[n] = f
@@ -52,7 +60,117 @@ LABEL_EN = {
     "roi8_fan": "Fan signals, short only · 8% pullback exit · stop −125% ROE · 2.5% of balance × 6 slots",
     "roi8_stack": "Stack signals, short only · 8% pullback exit · stop −250% ROE · 2.5% of balance × 6 slots",
     "roi8_turn": "Turn signals, short only · 8% pullback exit · stop −250% ROE · 2.5% of balance × 6 slots",
+    "ai5_pulseguard_vol": 'Copy of ai5_pulseguard · looser volume condition, so it trades more',
+    "ai5_sentinel_vol": 'Copy of ai5_sentinel · looser volume condition, so it trades more',
+    "chatgpt_lb": 'Copy of chatgpt · no new longs in a down or flat market',
+    "chatgpt_pt75": 'Copy of chatgpt · tighter stop at −75% ROE, and a profit lock once ROE has passed +200%',
+    "claude": 'Original engine, replaced on 12/07 by claude_srx',
+    "claude_atr": 'Original engine with ATR-based leverage, replaced on 12/07 by claude_atr_f',
+    "claude_pt75": 'Copy of claude · tighter stop at −75% ROE, and a profit lock once ROE has passed +200%',
+    "claude_srx_late": 'Copy of claude_srx · skips late chases: a coin that already ran and whose extreme is over an hour old',
+    "combo_c5_rev4_20m": 'Copy of combo_c5_rev4 · minimum 24-hour turnover lowered to $20M',
+    "cursor2_rng": 'Copy of cursor2 · new entries only on coins with a wide 24-hour range',
+    "cursor2_x50": 'Copy of cursor2 · closes a position that was up 50% ROE and fell back to −50%',
+    "cursor3_or_rng": 'Copy of cursor3_or · new entries only on coins with a wide 24-hour range',
+    "deepseek": 'Original engine, replaced on 12/07 by deepseek_eg',
+    "deepseek_eg_short": 'Copy of deepseek_eg · only the short side trades',
+    "deepseek_pb": 'Copy of deepseek · waits for a 4% pullback before entering · leverage at most 10×',
+    "follow_lb": 'Copy of adaptive_follow · no new longs in a down market',
+    "gemini_lb": 'Copy of gemini · no new longs in a down market',
+    "gemini_mr_pt75": 'Copy of gemini_mr · tighter stop at −75% ROE, and a profit lock once ROE has passed +200%',
+    "gemini_or_rng": 'Copy of gemini_or · new entries only on coins with a wide 24-hour range',
+    "gravity_pt75": 'Copy of adaptive_gravity · tighter stop at −75% ROE, and a profit lock once ROE has passed +200%',
+    "grok": 'Original engine, stopped on 12/07 and replaced by grok_srx',
+    "grok_late": 'Copy of grok · skips late chases: a coin that already ran and whose extreme is over an hour old',
+    "hunter_full1": 'Copy of hunter · one full entry of 1% of balance instead of two halves · 3 slots',
+    "hunter_ls_lb": 'Copy of hunter_ls · no new longs in a down or flat market',
+    "hunter_re": 'Copy of hunter · re-enters when the 1-minute alignment returns while the 5-minute one still holds',
+    "hunter_v2_eg_open": 'Copy of hunter_v2_eg · without the open-interest and funding conditions · 4 slots',
+    "m5m1_al20_x50": 'Copy of m5m1_al20 · closes a position that was up 50% ROE and fell back to −50%',
+    "m5m1_glc10_late": 'Copy of m5m1_glc10 · skips late chases: a coin that already ran and whose extreme is over an hour old',
+    "m5m1_gs3f": 'Copy of the G short engine (150M) · enters on a 5-minute 20/50/100 EMA alignment',
+    "m5m1_gs3s": 'Copy of the G short engine (150M) · enters and exits on the 5-minute 50/100/200 EMA alignment',
+    "m5m1_gs3x": 'Copy of the G short engine (150M) · enters on the 20/50/100 EMA alignment, exits on 50/100/200',
+    "muse": 'Own hourly scan, short only · enters after a pullback to the 5-minute EMA20 · stop −125% ROE · $25 × 6 slots',
+    "qwen_eg_x50": 'Copy of qwen_eg · closes a position that was up 50% ROE and fell back to −50%',
+    "qwen_lb": 'Copy of qwen · no new longs in a down market',
+    "qwen_pt75": 'Copy of qwen · tighter stop at −75% ROE, and a profit lock once ROE has passed +200%',
+    "rev4_long": 'Original engine, replaced on 12/07 by rev4_long_f',
+    "rev4_srx_rng": 'Copy of rev4_srx · new entries only on coins with a wide 24-hour range · no adds',
+    "roi8_h3_plus": 'Copy of roi8_h3 · also enters when the 4-EMA alignment re-forms after a pullback',
+    "roi8_h3_vol": 'Copy of roi8_h3 · more trades a day · stop −75% ROE and a profit lock after +200%',
+    "roi8_hunter_plus": 'Copy of roi8_hunter · also enters when the 4-EMA alignment re-forms after a pullback',
+    "roi8_hunter_vol": 'Copy of roi8_hunter · more trades a day · stop −75% ROE and a profit lock after +200%',
+    "roi8_reclaim_plus": 'Copy of roi8_reclaim · also enters when the 4-EMA alignment re-forms after a pullback',
+    "roi8_thrust_plus": 'Copy of roi8_thrust · also enters when the 4-EMA alignment re-forms after a pullback',
+    "roi8_turn_plus": 'Copy of roi8_turn · trades both sides · a coin stopped twice in a row is blocked for 12 hours',
+    "roi8_turn_six": 'Copy of roi8_turn · 6 slots; a stronger signal may replace the weakest position · no trail, 48 hours at most',
+    "roi8_turn_vol": 'Copy of roi8_turn · 1.25% of balance × 12 slots',
+    "sf_cursor3_or": 'Takes the opposite side of cursor3 signals that agree with the 1-hour trend · stop −125%, target +150% ROE · 24 hours at most',
+    "sf_cursor3_p72": 'Copy of cursor3 · pauses new entries for 72 hours after a 15% drop from the balance peak',
+    "sf_cursor_p72": 'Copy of cursor · pauses new entries for 72 hours after a 15% drop from the balance peak',
+    "sf_follow_eg": 'Enters follow_eg signals on a pullback limit order · stop −125%, target +150% ROE · 48 hours at most',
+    "sf_follow_p72": 'Copy of adaptive_follow · pauses new entries for 72 hours after a 15% drop from the balance peak',
+    "sf_fractal_ema20m": 'Long when the 5-minute 4-EMA alignment completes and the chart resembles past big wins · stop −125% ROE, break-even lock, then alignment exit · $25 × 6 slots',
+    "sf_fractal_ema20m_c175": 'Copy of sf_fractal_ema20m · adds a swing-high exit and a giveback exit after a 15-minute spike',
+    "sf_fractal_ema20m_p175": 'Copy of sf_fractal_ema20m · adds a prior-high exit tuned for this engine and a giveback exit after a 15-minute spike',
+    "sf_fractal_free6": "Compares each coin's recent chart with past charts and enters the way the closest matches moved · long or short, any mix · target +300% · $25 per entry × 6 slots · stop −300% ROE · out after 24 hours",
+    "sf_fractal_long3short3": "Compares each coin's recent chart with past charts and enters the way the closest matches moved · 3 long and 3 short slots · target +300% · $25 per entry × 6 slots · stop −300% ROE · out after 24 hours",
+    "sf_fractal_long3short3_tp500": 'Copy of sf_fractal_long3short3 · target raised to +500% ROE',
+    "sf_fractal_long6": "Compares each coin's recent chart with past charts and enters the way the closest matches moved · long only · target +300% · $25 per entry × 6 slots · stop −300% ROE · out after 24 hours",
+    "sf_fractal_own6": "Follows another paper engine's entry when the chart resembles that engine's own past big wins · exits with that engine · $25 × 6 slots",
+    "sf_fractal_short6": "Compares each coin's recent chart with past charts and enters the way the closest matches moved · short only · target +300% · $25 per entry × 6 slots · stop −300% ROE · out after 24 hours",
+    "sf_fractal_short6b": "Compares each coin's recent chart with past charts and enters the way the closest matches moved · short only, looser vote, most traded coins first · target +300% · $25 per entry × 6 slots · stop −300% ROE · out after 24 hours",
+    "sf_fractal_short6b_tp500": 'Copy of sf_fractal_short6b · target raised to +500% ROE',
+    "sf_fractal_short6b_up100": 'Copy of sf_fractal_short6b · never shorts a coin that is up more than 100% in 24 hours',
+    "sf_gemini_p36": 'Copy of gemini · pauses new entries for 36 hours after a 15% drop from the balance peak',
+    "sf_hunter_cap25": 'Copy of hunter · at most $25 per entry',
+    "sf_m5m1_al20": 'Shorts 30 minutes after an m5m1_al20 long when volume has faded · stop −125% ROE, break-even after +100% · 24 hours at most',
+    "sf_popshort": 'Shorts a coin that spiked and then broke down · stop −250% ROE · 8% trail after a 20% move · 48 hours at most · 2.5% of balance × 6 slots',
+    "sf_rev4_long_f_cap25": 'Copy of rev4_long_f · at most $25 per entry',
+    "sf_rev4_short_filt": 'Enters rev4_short_filt signals on a pullback limit order · stop −125%, target +150% ROE · 48 hours at most',
+    "sf_rev4_short_p36": 'Copy of rev4_short · pauses new entries for 36 hours after a 15% drop from the balance peak',
+    "sf_trend_persist": 'Follows coins that stay on the trend list, long and short · stop −125% ROE · 24-hour hold · 2.5% of balance × 6 slots',
+    "sf_trend_rebound": 'Shorts the first hourly bounce of a falling coin on the trend list · stop −125% ROE · 24-hour hold · 2.5% of balance × 6 slots',
+    "sf_trend_rebound_six": 'Copy of sf_trend_rebound · 6 slots; a stronger signal may replace the weakest position',
+    "sf_trend_rebound_vol": 'Copy of sf_trend_rebound · 1.5% of balance × 10 slots',
+    "winfollow_jev_pt75": 'Copy of winfollow_jev · tighter stop at −75% ROE, and a profit lock once ROE has passed +200%',
+    "winfollow_long4_m5": 'Copy of winfollow_long4 · exits on the 5-minute alignment instead of the 1-minute one',
 }
+
+
+# Only engines listed in FAMILY are published, so a new engine never appears with an unreviewed description (2026-12-31).
+# An engine named here stays off the site even when it is listed.
+HOLD = set()
+
+# Copies started on another engine's rules: change notes dated before the copy's own start belong to the original.
+COPIES = set("""
+gemini_mr_pt75 chatgpt_pt75 qwen_pt75 claude_pt75 gravity_pt75 winfollow_jev_pt75 deepseek_eg_short cursor2_x50 qwen_eg_x50 m5m1_al20_x50
+claude_srx_late m5m1_glc10_late grok_late cursor2_rng gemini_or_rng cursor3_or_rng rev4_srx_rng hunter_re hunter_v2_eg_open hunter_full1
+combo_c5_rev4_20m ai5_sentinel_vol ai5_pulseguard_vol winfollow_long4_m5 m5m1_gs3f m5m1_gs3x m5m1_gs3s
+""".split())
+
+# Entry notes of the chart-pattern papers are model scores; the site shows what triggered the entry instead.
+ENTRY_PUBLIC = {"sf_fractal_own6": "chart matches this engine's own past big wins"}
+
+
+def entry_public(engine, text):
+    if engine in ENTRY_PUBLIC:
+        return ENTRY_PUBLIC[engine]
+    return "chart-pattern match" if engine.startswith("sf_fractal") else text
+
+
+_OFF = ("Ledger correction: a position left open while the engine was offline (11/09 – 12/18) had been closed at the 12/18 price. "
+        "It is now booked where the engine's own exit rule would have closed it. Later entry sizes were not recomputed.")
+_DELIST = "A position in a delisted coin was settled at the last traded price. Paper positions in delisted coins are now settled by an hourly check."
+NOTES = {e: [dict(date="2026-12-31", tag="ledger", text=_OFF)] for e in ("qwen_lb", "follow_lb", "hunter_ls_lb", "deepseek_pb")}
+NOTES.update({e: [dict(date="2026-12-31", tag="ledger", text=_DELIST)] for e in ("gemini_h3", "roi8_fan")})
+
+
+def changes_of(engine, items, start):
+    day = (wpg(start) or "")[:10]
+    own = [c for c in items if engine not in COPIES or str(c.get("date") or "")[:10] >= day]
+    return (NOTES.get(engine, []) + own)[:40]
 
 
 def get(path, timeout=120):
@@ -131,11 +249,14 @@ def feed_status():
 def export():
     now = time.time()
     os.makedirs(os.path.join(OUT, "engine"), exist_ok=True)
-    total = get("/api/total")
+    total = get("/api/total?all=1")
     rows = total.get("rows") or []
-    engines, all_open, daily = [], [], {}
+    engines, all_open, daily, held = [], [], {}, []
     for r in rows:
         e = r["engine"]
+        if not r.get("live") and (e in HOLD or e not in FAMILY):
+            held.append(e)
+            continue
         try:
             d = get("/api/trades?engine=" + urllib.request.quote(e))
         except Exception as ex:
@@ -144,7 +265,7 @@ def export():
         ps = positions(d.get("closed_trades"), opens)
         deps = d.get("deposits") or []
         dep_sum = sum(float(x.get("amount") or 0) for x in deps) if isinstance(deps, list) else float(r.get("deposits") or 0)
-        eq = float(r.get("equity") or d.get("equity") or 0)
+        eq = float(d.get("equity") or r.get("equity") or 0)  # live /api/trades equity; /api/total summary is up to 10 min stale
         es = d.get("entry_size") or {}
         running = es.get("state") != "stopped"
         start = int(d.get("started_at_ts") or r.get("started_ts") or 0)
@@ -159,7 +280,7 @@ def export():
         live = bool(r.get("live"))
         row = dict(engine=e, live=live, running=running, family=FAMILY.get(e, "-"),
                    side=side_of([p for p in ps if p["exit_ts"] >= now - 30 * 86400] or ps),
-                   equity=round(eq, 2), deposits=round(dep_sum, 2), deposit_n=len(deps) if isinstance(deps, list) else int(r.get("deposit_n") or 0),
+                   equity=round(eq, 2), deposits=round(dep_sum, 2), deposit_n=max(0, sum(1 if float(x.get("amount") or 0) > 0 else -1 for x in deps)) if isinstance(deps, list) else int(r.get("deposit_n") or 0),
                    net=round(eq - dep_sum, 2), capital=round(float(d.get("start_equity") or 1000.0) + dep_sum, 2),
                    roc=round((eq - float(d.get("start_equity") or 1000.0) - dep_sum) / (float(d.get("start_equity") or 1000.0) + dep_sum) * 100, 1),
                    start=wpg(start), days=round(days, 1) if days else None,
@@ -171,7 +292,7 @@ def export():
                    pnl_7d=round(sum(p["pnl"] for p in p7), 2), pnl_24h=round(sum(p["pnl"] for p in p1), 2),
                    open_n=len(opens), open_pnl=round(sum(float(o.get("unrealized_pnl") or 0) for o in opens), 2),
                    size_state=es.get("state"), size_text=es.get("text"), floor=(0 < eq < 400) and not live,
-                   exit_label=(d.get("exit_mode") or {}).get("label", ""), label=r.get("name") or d.get("engine_label") or e)
+                   exit_label=(d.get("exit_mode") or {}).get("label", ""), label=LABEL_EN.get(e) or r.get("name") or d.get("engine_label") or e)
         engines.append(row)
         if not live:
             for p in ps:
@@ -197,20 +318,20 @@ def export():
             return dict(no=no, symbol=p["symbol"], side=p["side"], entry=wpg(p["entry_ts"]), exit=wpg(p["exit_ts"]),
                         entry_ts=p["entry_ts"], exit_ts=p["exit_ts"],
                         hold_h=round((p["exit_ts"] - p["entry_ts"]) / 3600, 1), lev=p["lev"], pnl=round(p["pnl"], 2),
-                        roi=round(p["roi"], 1), parts=p["n"], reason=p["reason"], kind=p["kind"], entry_reason=p.get("entry_reason", ""),
+                        roi=round(p["roi"], 1), parts=p["n"], reason=p["reason"], kind=p["kind"], entry_reason=entry_public(e, p.get("entry_reason", "")),
                         entry_price=p.get("entry_price"), exit_price=p.get("exit_price"),
                         margin=round(p["margin"], 2),
                         stake_pct=stake_pct(p["margin"], p["entry_ts"]))
         pos_no = {id(p): i + 1 for i, p in enumerate(ps)}
         detail = dict(row, label=LABEL_EN.get(e) or d.get("engine_label") or e, peak=d.get("peak"), start_equity=d.get("start_equity"),
-                      exit_mode=d.get("exit_mode"), entry_size=es, changes=(d.get("changes") or {}).get("items", [])[:40],
+                      exit_mode=d.get("exit_mode"), entry_size=es, changes=changes_of(e, (d.get("changes") or {}).get("items", []), start),
                       deposits_list=deps if isinstance(deps, list) else [], curve=curve,
                       big_list=[trade_dict(p, pos_no[id(p)]) for p in sorted(big, key=lambda p: -p["exit_ts"])],
                       open=[dict(symbol=o.get("symbol"), side=o.get("side"), entry=wpg(o.get("entry_ts")),
                                  entry_ts=int(float(o.get("entry_ts") or 0)), lev=o.get("leverage"),
                                  margin=o.get("margin"), entry_price=o.get("entry_price"), price=o.get("current_price"),
                                  stop=o.get("stop_price"), pnl=o.get("unrealized_pnl"), roi=o.get("unrealized_roi"),
-                                 kind=o.get("entry_kind"), entry_reason=entry_reason_of(o),
+                                 kind=o.get("entry_kind"), entry_reason=entry_public(e, entry_reason_of(o)),
                                  hold_h=round((now - float(o.get("entry_ts") or now)) / 3600, 1),
                                  stake_pct=stake_pct(float(o.get("margin") or 0), int(float(o.get("entry_ts") or 0))))
                             for o in opens],
@@ -218,6 +339,8 @@ def export():
         json.dump(public(detail), open(os.path.join(OUT, "engine", e + ".json.tmp"), "w"), ensure_ascii=False)
         os.replace(os.path.join(OUT, "engine", e + ".json.tmp"), os.path.join(OUT, "engine", e + ".json"))
 
+    if held:
+        print("not published (no FAMILY entry):", " ".join(sorted(held)), flush=True)
     feed = feed_status()
     paper = [x for x in engines if not x["live"]]
     try:
@@ -260,10 +383,25 @@ def portfolio(now, all_open=()):
         d = get("/api/trades?engine=" + e)
         return dict(closed_trades=d.get("closed_trades") or [], open_positions=d.get("open_positions") or [])
     pc._api = api
+    def prev():
+        # 2026-12-22: a cycle where the 8089 API is unreachable makes compute() swallow the
+        # per-engine errors and return all-zero ports; never overwrite good data with that.
+        try:
+            old = json.load(open(os.path.join(OUT, "portfolio.json")))
+            return old if old.get("ports") else None
+        except Exception:
+            return None
     try:
         r = pc.compute(int(now))
     except Exception as ex:
-        return dict(error=str(ex))
+        return prev() or dict(error=str(ex))
+    accs = [a for p in r.get("ports", []) for a in p.get("accounts", [])]
+    if accs and (any(a.get("err") for a in accs)
+                 or all(not a.get("n") and not a.get("realized") and not a.get("unreal") for a in accs)):
+        old = prev()
+        if old and old.get("start") == r.get("start"):
+            print("portfolio: empty/error response, keeping previous portfolio.json", flush=True)
+            return old
     st = pc.load_state()
     r["start_wpg"] = wpg(st["start_ts"]); r["base"] = st["base"]
     en = ["A · Payoff shapes (proposed)", "B · 12/7 proposal 2-1-1", "C · 12/7 cross-family", "D · Long ×4", "E · Long/short ×4"]

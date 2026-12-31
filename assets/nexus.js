@@ -13,7 +13,7 @@
   const pct = (x, d, sign) => { x = num(x); if (x == null) return "—"; return (x < 0 ? "−" : sign && x > 0 ? "+" : "") + Math.abs(x).toFixed(d == null ? 1 : d) + "%"; };
   const cls = (x) => (num(x) > 0 ? "up" : num(x) < 0 ? "dn" : "");
   const sideTxt = (s) => (String(s).toUpperCase().startsWith("L") ? "Long" : "Short");
-  const fam = { A: "1-min 4-EMA", B: "5-min 4-EMA", "B+": "5-min + flip", C: "Partial TP + trail + timer", D: "rev4 own exits", E: "3R trail", F: "Big-win model, own exits", "-": "Unclassified" };
+  const fam = { A: "1-min 4-EMA", B: "5-min 4-EMA", "B+": "5-min + flip", C: "Partial TP + trail + timer", D: "rev4 own exits", E: "3R trail", F: "Big-win model, own exits", G: "Chart-pattern match", H: "Fixed stop, target or time limit", "-": "Unclassified" };
   const gloss = {
     hunter: "Wide stop, holds the trend to the end. Lives on a few large runs. Long only.",
     winfollow_long4: "Same long-ride shape as hunter, from a different signal, so the big days do not overlap.",
@@ -98,7 +98,7 @@
   /* ---------- shared bits ---------- */
   const statusTag = (e) => (e.live ? '<span class="tag acc">live</span>' : e.running ? '<span class="tag ok">running</span>' : '<span class="tag bad">stopped</span>');
   const sizeTag = (e) => !e.running ? "" : e.floor ? '<span class="tag wn" title="balance below $400">floor $20 · 3 slots</span>' : e.size_state === "cut" ? '<span class="tag wn" title="' + esc(e.size_text) + '">size cut</span>' : "";
-  const engLink = (n) => '<a href="engine-' + encodeURIComponent(n) + '.html">' + esc(n) + "</a>";
+  const engLink = (n, alive = true) => '<a class="eng-link' + (alive ? "" : " dead") + '" title="' + (alive ? "running" : "stopped") + '" href="engine-' + encodeURIComponent(n) + '.html">' + esc(n) + "</a>";
   const daysTxt = (e) => (e.days == null ? "—" : e.days < 1 ? "&lt;1" : String(Math.round(e.days)));
   const wrTxt = (e) => (e.positions < 10 ? '<span class="mut" title="fewer than 10 closed positions">— (' + e.positions + ")</span>" : pct(e.win_rate, 0));
   const newTag = (e) => (e.days != null && e.days < 3 ? '<span class="tag acc" title="running less than 3 days">new</span>' : "");
@@ -114,7 +114,7 @@
       '</tbody></table></div><p class="mut small">5 or more engines on the same coin and side = crowded; 10 or more = very crowded. Margin is the posted margin of those open positions. Notional is margin × leverage. One move against it hits all of them at once.</p>';
   }
   function famTable(engs, el) {
-    const order = ["A", "C", "B", "B+", "D", "E", "F"], big = {}, rows = order.map((f) => {
+    const order = ["A", "C", "B", "B+", "D", "E", "F", "G", "H"], big = {}, rows = order.map((f) => {
       const g = engs.filter((e) => e.family === f && !e.live); const b = g.reduce((a, e) => a + e.big_wins, 0); big[f] = b;
       return [f, g.length, g.filter((e) => e.net >= 1000).length, g.filter((e) => e.net >= 500 && e.net < 1000).length, g.filter((e) => e.net < 500).length, b, g.filter((e) => e.running).length];
     });
@@ -169,7 +169,7 @@
       if (stoppedPort.length) al.push(["bad", "Stopped engines inside the portfolio forward test: " + stoppedPort.map(engLink).join(", ") + ". Their compositions earn nothing while they are off."]);
       if (!s.live_running) al.push(["wn", 'No live account is running. The four-account portfolio is a paper forward test for now.']);
       const stopOpen = paper.filter((e) => !e.running && e.open_n > 0);
-      if (stopOpen.length) { const npos = stopOpen.reduce((a, e) => a + e.open_n, 0); al.push(["wn", stopOpen.length + " stopped " + (stopOpen.length === 1 ? "engine" : "engines") + " · " + npos + " unmanaged " + (npos === 1 ? "position" : "positions") + ": " + stopOpen.slice(0, 8).map((e) => engLink(e.engine) + " (" + e.open_n + ")").join(", ") + (stopOpen.length > 8 ? " …" : "") + '. <a href="engines.html?status=stopped">Stopped engines</a>']); }
+      if (stopOpen.length) { const npos = stopOpen.reduce((a, e) => a + e.open_n, 0); al.push(["wn", stopOpen.length + " stopped " + (stopOpen.length === 1 ? "engine" : "engines") + " · " + npos + " unmanaged " + (npos === 1 ? "position" : "positions") + ": " + stopOpen.slice(0, 8).map((e) => engLink(e.engine, false) + " (" + e.open_n + ")").join(", ") + (stopOpen.length > 8 ? " …" : "") + '. <a href="engines.html?status=stopped">Stopped engines</a>']); }
       if (M.regime_last && Date.now() / 1000 - Date.parse(M.regime_last.replace(" ", "T") + ":00-06:00") / 1000 > 7200) al.push(["wn", "Breadth (regime) history stopped updating at " + hm(M.regime_last) + "."]);
       $("#attn").innerHTML = al.length ? al.map((a) => '<div class="note ' + (a[0] === "bad" ? "bad" : "") + '">' + a[1] + "</div>").join("") : '<div class="note info">Nothing needs attention.</div>';
       // portfolio table
@@ -181,7 +181,7 @@
       const floors = run.filter((e) => e.floor).sort((a, b) => a.equity - b.equity);
       const shown = floors.slice(0, 8);
       $("#brk").innerHTML = '<p class="mut small">Size cuts: ' + cuts.length + '. <a href="risk.html#cutl">Size cuts → Risk &amp; Brakes</a></p>' +
-        (floors.length ? '<div class="tw"><table class="t"><thead><tr><th>Engine on the floor</th><th>State</th><th class="n">Equity</th></tr></thead><tbody>' + shown.map((e) => "<tr><td>" + engLink(e.engine) + "</td><td>" + sizeTag(e) + '</td><td class="n">' + usd(e.equity) + "</td></tr>").join("") + "</tbody></table></div>" + (floors.length > 8 ? '<p class="mut small"><a href="risk.html#floorl">All ' + floors.length + " floors → Risk &amp; Brakes</a></p>" : "") : '<div class="empty">No engine on the floor</div>');
+        (floors.length ? '<div class="tw"><table class="t"><thead><tr><th>Engine on the floor</th><th>State</th><th class="n">Equity</th></tr></thead><tbody>' + shown.map((e) => "<tr><td>" + engLink(e.engine, e.running) + "</td><td>" + sizeTag(e) + '</td><td class="n">' + usd(e.equity) + "</td></tr>").join("") + "</tbody></table></div>" + (floors.length > 8 ? '<p class="mut small"><a href="risk.html#floorl">All ' + floors.length + " floors → Risk &amp; Brakes</a></p>" : "") : '<div class="empty">No engine on the floor</div>');
     }).catch((e) => fail($("#attn"), e));
   };
 
@@ -190,7 +190,7 @@
     const days = Math.max(0, (P.days || []).length - 1);
     el.innerHTML = '<div class="tw"><table class="t cards"><thead><tr><th>Composition</th><th>Accounts</th><th class="n">Value</th><th class="n">Realized</th><th class="n">Unrealized</th><th class="n">Return</th><th class="n">Max DD</th></tr></thead><tbody>' +
       P.ports.map((p) => { const ret = (p.value - 4000) / 4000 * 100; return '<tr><td class="first">' + esc(p.label) + '</td><td data-l="Accounts" class="small">' + p.accounts.map((a) => engLink(a.engine) + (a.side ? " " + a.side[0] : "")).join(" · ") + '</td><td class="n" data-l="Value">' + usd(p.value) + '</td><td class="n ' + cls(p.realized) + '" data-l="Realized">' + usd(p.realized, true) + '</td><td class="n ' + cls(p.unreal) + '" data-l="Unrealized">' + usd(p.unreal, true) + '</td><td class="n ' + cls(ret) + '" data-l="Return">' + pct(ret, 1, true) + '</td><td class="n" data-l="Max DD">' + pct(p.mdd) + "</td></tr>"; }).join("") +
-      '</tbody></table></div><p class="mut small">Day ' + days + " of the forward test (started " + hm(P.start_wpg) + " UTC). $1,000 per account; each engine's dollars are scaled by $1,000 ÷ its equity at the start; only entries after the start count. Return is value versus the $4,000 start and includes unrealized P&amp;L. Max DD is the peak-to-valley of cumulative realized P&amp;L. Value is not a ranking. Funding is not booked, and adding it is not scheduled.</p>";
+      '</tbody></table></div><p class="mut small">Day ' + days + " of the forward test (started " + hm(P.start_wpg) + " UTC). $1,000 per account; each engine's dollars are scaled by $1,000 ÷ its equity at the start; only entries after the start count. Return is value versus the $4,000 start and includes unrealized P&amp;L. Max DD is the peak-to-valley of cumulative realized P&amp;L. Value is not a ranking. Funding is booked when a position closes, since 12/18.</p>";
   }
 
   pages.portfolio = function () {
@@ -228,7 +228,7 @@
         rows.sort((a, b) => { const x = a[st.sort], y = b[st.sort]; if (typeof x === "string") return st.dir * String(x).localeCompare(String(y)); return st.dir * ((x == null ? -1e12 : x) - (y == null ? -1e12 : y)); });
         $("#cnt").textContent = rows.length + " of " + E.engines.filter((e) => !e.live).length + " paper engines";
         $("#tb").innerHTML = rows.map((e, i) =>
-          '<tr><td class="first">' + engLink(e.engine) + " " + statusTag(e) + " " + newTag(e) + " " + healthTag(e) + " " + sizeTag(e) + " " + topTag(e) + '</td><td data-l="Exit">' + esc(e.family) + '</td><td data-l="Side">' + esc(e.side) +
+          '<tr><td class="first">' + engLink(e.engine, e.live || e.running) + " " + newTag(e) + " " + healthTag(e) + " " + sizeTag(e) + " " + topTag(e) + '</td><td data-l="Exit">' + esc(e.family) + '</td><td data-l="Side">' + esc(e.side) +
           '</td><td class="n" data-l="Balance"><span>' + usd(e.net) + (e.deposit_n ? ' <span class="mut small" title="top-ups excluded: ' + usd(e.deposits) + '">*</span>' : "") + "</span>" +
           '</td><td class="n" data-l="Capital in">' + usd(e.capital) + '</td><td class="n ' + cls(e.roc) + '" data-l="Return on capital">' + pct(e.roc, 0, true) +
           '</td><td class="n" data-l="Entries / day">' + (e.entries_day == null ? "—" : e.entries_day.toFixed(1)) + '</td><td class="n" data-l="Win rate">' + wrTxt(e) +

@@ -27,6 +27,10 @@ the sign-in button is a placeholder.
 
 All times on the site are UTC.
 
+Engines are grouped by how they exit (families A to H, defined on the Methodology page). A new engine is published only after it has a
+family and an English description in `export.py`; until then it is left out. The engines' trading code and all credentials stay in the
+private trading stack and are not part of this repository.
+
 ## How it is built
 
 ```

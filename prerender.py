@@ -7,7 +7,7 @@ from urllib.parse import quote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TPL, OUT = os.path.join(HERE, "tpl"), os.path.join(HERE, "site")
-FAM = {"A": "1-min 4-EMA", "B": "5-min 4-EMA", "B+": "5-min + flip", "C": "Partial TP + trail + timer", "D": "rev4 own exits", "E": "3R trail", "F": "Big-win model, own exits", "-": "Unclassified"}
+FAM = {"A": "1-min 4-EMA", "B": "5-min 4-EMA", "B+": "5-min + flip", "C": "Partial TP + trail + timer", "D": "rev4 own exits", "E": "3R trail", "F": "Big-win model, own exits", "G": "Chart-pattern match", "H": "Fixed stop, target or time limit", "-": "Unclassified"}
 GLOSS = {
     "hunter": "Wide stop, holds the trend to the end. Lives on a few large runs. Long only.",
     "winfollow_long4": "Same long-ride shape as hunter, from a different signal, so the big days do not overlap.",
@@ -43,7 +43,7 @@ def pct(x, d=1, sign=False):
 cls = lambda x: "up" if (x or 0) > 0 else "dn" if (x or 0) < 0 else ""
 side = lambda s: "Long" if str(s).upper().startswith("L") else "Short"
 hm = lambda s: str(s)[5:16].replace("-", "/", 1) if s else "—"
-link = lambda n: f'<a href="engine-{esc(n)}.html">{esc(n)}</a>'
+link = lambda n, alive=True: f'<a class="eng-link{"" if alive else " dead"}" title="{"running" if alive else "stopped"}" href="engine-{esc(n)}.html">{esc(n)}</a>'
 status_tag = lambda e: ('<span class="tag acc">live</span>' if e.get("live") else '<span class="tag ok">running</span>' if e.get("running") else '<span class="tag bad">stopped</span>')
 
 
@@ -155,12 +155,12 @@ def port_table(P):
     return (table([("Composition", 0), ("Accounts", 0), ("Value", 1), ("Realized", 1), ("Unrealized", 1), ("Return", 1), ("Max DD", 1)], r) +
             f'<p class="mut small">Day {days} of the forward test (started {hm(P.get("start_wpg"))} UTC). $1,000 per account; each engine\'s dollars are scaled by '
             "$1,000 ÷ its equity at the start; only entries after the start count. Return is value versus the $4,000 start and includes unrealized P&amp;L. "
-            "Max DD is the peak-to-valley of cumulative realized P&amp;L. Value is not a ranking. Funding is not booked, and adding it is not scheduled.</p>")
+            "Max DD is the peak-to-valley of cumulative realized P&amp;L. Value is not a ranking. Funding is booked when a position closes, since 12/18.</p>")
 
 
 def fam_table(engs):
     r = []
-    for f in ["A", "C", "B", "B+", "D", "E", "F"]:
+    for f in ["A", "C", "B", "B+", "D", "E", "F", "G", "H"]:
         g = [e for e in engs if e["family"] == f and not e["live"]]
         href = "engines.html?fam=" + quote(f)
         r.append(f'<tr data-href="{href}">' + td(f'<a href="{href}">{esc(f + " · " + FAM[f])}</a>', first=True) + td(len(g), "Engines", n=True) + td(sum(e["running"] for e in g), "Running", n=True) +
@@ -174,7 +174,7 @@ def engine_rows(engs):
     out = []
     for e in rows:
         bal = usd(e["net"]) + (' <span class="mut small">*</span>' if e["deposit_n"] else "")
-        out.append("<tr>" + td(" ".join(x for x in [link(e["engine"]), status_tag(e), new_tag(e), health_tag(e), size_tag(e), top_tag(e)] if x), first=True) + td(esc(e["family"]), "Exit") +
+        out.append("<tr>" + td(" ".join(x for x in [link(e["engine"], e.get("live") or e.get("running")), new_tag(e), health_tag(e), size_tag(e), top_tag(e)] if x), first=True) + td(esc(e["family"]), "Exit") +
                    td(esc(e["side"]), "Side") + td(f"<span>{bal}</span>", "Balance", n=True) + td(usd(e["capital"]), "Capital in", n=True) +
                    td(pct(e["roc"], 0, True), "Return on capital", n=True, c=cls(e["roc"])) +
                    td("—" if e["entries_day"] is None else f'{e["entries_day"]:.1f}', "Entries / day", n=True) + td(wr_txt(e), "Win rate", n=True) +
@@ -248,14 +248,14 @@ def run(S, E, P, M, L):
     so = [e for e in paper if not e["running"] and e["open_n"]]
     if so:
         npos = sum(e["open_n"] for e in so)
-        al.append(("wn", f"{len(so)} stopped {'engine' if len(so) == 1 else 'engines'} · {npos} unmanaged {'position' if npos == 1 else 'positions'}: " + ", ".join(f'{link(e["engine"])} ({e["open_n"]})' for e in so[:8]) + (" …" if len(so) > 8 else "") + '. <a href="engines.html?status=stopped">Stopped engines</a>'))
+        al.append(("wn", f"{len(so)} stopped {'engine' if len(so) == 1 else 'engines'} · {npos} unmanaged {'position' if npos == 1 else 'positions'}: " + ", ".join(f'{link(e["engine"], False)} ({e["open_n"]})' for e in so[:8]) + (" …" if len(so) > 8 else "") + '. <a href="engines.html?status=stopped">Stopped engines</a>'))
     attn = "".join(f'<div class="note {"bad" if k == "bad" else ""}">{t}</div>' for k, t in al) or '<div class="note info">Nothing needs attention.</div>'
     p24 = sum(e["pnl_24h"] or 0 for e in paper); op = sum(e["open_pnl"] or 0 for e in run_)
     cuts = [e for e in run_ if e["size_state"] == "cut"]
     floors = sorted([e for e in run_ if e["floor"]], key=lambda e: e["equity"])
     shown = floors[:8]
     floor_html = (table([("Engine on the floor", 0), ("State", 0), ("Equity", 1)],
-                        ["<tr>" + td(link(e["engine"])) + td(size_tag(e)) + td(usd(e["equity"]), n=True) + "</tr>" for e in shown], cards=False) +
+                        ["<tr>" + td(link(e["engine"], e.get("running"))) + td(size_tag(e)) + td(usd(e["equity"]), n=True) + "</tr>" for e in shown], cards=False) +
                   (f'<p class="mut small"><a href="risk.html#floorl">All {len(floors)} floors → Risk &amp; Brakes</a></p>' if len(floors) > 8 else "")) if floors else '<div class="empty">No engine on the floor</div>'
     brk = f'<p class="mut small">Size cuts: {len(cuts)}. <a href="risk.html#cutl">Size cuts → Risk &amp; Brakes</a></p>' + floor_html
     m = M.get("meta") or {}
@@ -327,7 +327,7 @@ def run(S, E, P, M, L):
 
     # risk
     def rtab(rows, empty):
-        return table([("Engine", 0), ("Equity", 1), ("Entry size now", 0)], ["<tr>" + td(link(e["engine"]), first=True) + td(usd(e["equity"]), "Equity", n=True) +
+        return table([("Engine", 0), ("Equity", 1), ("Entry size now", 0)], ["<tr>" + td(link(e["engine"], e.get("running")), first=True) + td(usd(e["equity"]), "Equity", n=True) +
                                                                                td(esc(e["size_text"]), "Entry size", c="small") + "</tr>" for e in rows]) if rows else f'<div class="empty">{empty}</div>'
     cut = [e for e in run_ if e["size_state"] == "cut"]; fl = [e for e in run_ if e["floor"]]
     write("risk.html", fill("risk", dict(G, cut=len(cut), floor=len(fl), upd=hm(E["generated_wpg"])),

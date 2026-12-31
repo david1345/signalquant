@@ -8,7 +8,7 @@ import os, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "site")
-V = "20261222a"     # asset version for cache busting (2026-12-22 family F: big-win model papers)
+V = "20261231a"     # asset version for cache busting (2026-12-31 families G and H, funding text)
 SITE = "https://signalquant.app"
 GA_ID = "G-T0TSWWYP2H"
 # Operator opt-out: open any page once with ?me=1 and this browser is no longer counted (?me=0 counts it again).
@@ -184,7 +184,7 @@ PAGES["index"] = head("SignalQuant — Many engines, one portfolio",
 <div class="card"><h3>Short</h3><p class="mut">Frequent, small wins. Needs tight stops and a fast harvest.</p></div>
 </div>
 <p class="mut small">Basis: 23,087 paper positions of 36 engines that ran in Oct–Dec 2026, measured 12/07. ROE = position P&amp;L ÷ its margin, so leverage is included.
-Fees and realistic stop fills are booked. Funding is not booked on paper, and adding it is not scheduled. Partial closes of one entry count as one position. <a href="methodology.html#numbers" data-ga="click_methodology" data-ga-loc="long_short">How the numbers are counted</a></p>
+Fees and realistic stop fills are booked. Funding is booked when a position closes, since 12/18. Partial closes of one entry count as one position. <a href="methodology.html#numbers" data-ga="click_methodology" data-ga-loc="long_short">How the numbers are counted</a></p>
 </details>
 </section>
 
@@ -204,7 +204,7 @@ Fees and realistic stop fills are booked. Funding is not booked on paper, and ad
 <h2>What we show, and what we don't claim</h2>
 <div class="card"><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px">
 <li>Paper and live are always labelled. Live figures come from the exchange ledger only.</li>
-<li>Fees and realistic stop fills are booked. Funding is not booked on paper, and adding it is not scheduled.</li>
+<li>Fees and realistic stop fills are booked. Funding is booked when a position closes, since 12/18.</li>
 <li>Every rule change is dated in each engine's changelog, with a backup of the code it replaced.</li>
 <li>Big wins are counted as the way these engines earn, not removed from the results.</li>
 <li>All times are UTC. A day on the tables is a UTC date (00:00–24:00 UTC).</li></ul></div>
@@ -269,7 +269,7 @@ PAGES["engines"] = console("engines", "Engines", "Every paper engine with how it
     '<span><span class="tag acc">new</span> running less than 3 days</span><span><span class="mut">— (n)</span> win rate hidden below 10 closed positions</span></div>'
     '<p class="mut small">Balance = equity minus automatic top-ups (* = topped up). Capital in = $1,000 start + all top-ups. Return on capital = (equity − capital in) ÷ capital in. '
     'A top-up refills $1,000 after the balance falls below $100; the engine keeps trading and the loss stays in the balance. '
-    'Funding is not booked on these results, and adding it is not scheduled. <a href="methodology.html#numbers">How the numbers are counted</a></p>'
+    'Funding is booked when a position closes, since 12/18. <a href="methodology.html#numbers">How the numbers are counted</a></p>'
     '<p class="small mut" id="topsum"></p>'
     '<div class="card-h"><span class="mut small" id="cnt"></span><span class="mut small">updated <span id="gen">—</span></span></div>'
     '<div class="tw"><table class="t cards"><thead><tr><th class="sort" data-k="engine">Engine</th><th class="sort" data-k="family">Exit</th><th>Side</th>'
@@ -277,7 +277,7 @@ PAGES["engines"] = console("engines", "Engines", "Every paper engine with how it
     '<th class="n sort" data-k="big_wins">Big wins</th><th class="n sort" data-k="days">Days</th><th class="n sort" data-k="pnl_7d">7 days</th></tr></thead><tbody id="tb"><tr><td colspan="11"><div class="empty">Loading…</div></td></tr></tbody></table></div>'
     '<p class="mut small">Entries / day = last 7 days. Big wins = positions closed at +500% ROE or more since start. Win rate counts positions (partial closes merged). '
     '7 days = realized over the last 7×24 hours: a large 7-day number is one good or bad week, not a reason to pick the engine — portfolio changes happen only at the 4-week review. Exit families: A 1-min 4-EMA · B 5-min 4-EMA · B+ 5-min + flip · '
-    'C partial take-profit + trail + timer · D rev4 own exits · E 3R trail (since 12/14) · F big-win model, own exits (since 12/22).</p></section>')
+    'C partial take-profit + trail + timer · D rev4 own exits · E 3R trail (since 12/14) · F big-win model, own exits (since 12/22) · G chart-pattern match · H fixed stop, target or time limit.</p></section>')
 
 # ------------------------------------------------------------------ engine detail
 PAGES["engine"] = console("engine", "Engine", "One engine: equity, exits, entry size, open positions, trades and changelog.",
@@ -287,7 +287,7 @@ PAGES["engine"] = console("engine", "Engine", "One engine: equity, exits, entry 
     kpi("Positions", "pos") + kpi("Win rate", "wr") + kpi("Entries / day (7d)", "epd") + kpi("Big wins (+500%)", "big") + kpi("Big wins, total P&amp;L", "bigusd") + kpi("Last 24h", "p24") + kpi("Last 7 days", "p7") +
     kpi("Exit family", "fam") + kpi("Running since", "start") + '</div>'
     '<p class="mut small" data-b="gloss"></p>'
-    '<p class="mut small">Fees and realistic stop fills are booked. Funding is not booked on these results, and adding it is not scheduled. <a href="methodology.html#numbers">How the numbers are counted</a></p>'
+    '<p class="mut small">Fees and realistic stop fills are booked. Funding is booked when a position closes, since 12/18. <a href="methodology.html#numbers">How the numbers are counted</a></p>'
     '<section class="card"><div class="card-h"><h2>Equity</h2><span class="mut small">start + top-ups + realized; dashed line = start</span></div><div id="curve"></div></section>'
     '<div class="grid2"><section class="card"><h2>Exit rule</h2><p data-b="exit"></p><ul id="exitd" class="mut small"></ul></section>'
     '<section class="card"><h2>Entry size now</h2><p data-b="size"></p><p class="mut small">Below a $400 balance every engine enters with $20 and at most 3 slots; '
@@ -324,9 +324,24 @@ V2 = [("As-is: harvest 1.5R + trail 1R", "$700.59", "−29.9%", "36.2%", 70, "0.
       ("No harvest + trail 2R", "$669.73", "−33.0%", "39.0%", 68, "0.67", "−218.92", "−111.38"),
       ("No harvest + trail 3R", "$1,084.52", "+8.5%", "24.1%", 59, "1.10", "+73.11", "+11.43"),
       ("No harvest + 1-min alignment exit", "$778.62", "−22.1%", "29.1%", 70, "0.75", "−133.92", "−87.44")]
+CHANGES = [
+    ("12/31", "Ledger corrections", "Four copies (qwen_lb, follow_lb, hunter_ls_lb, deepseek_pb) were offline from 11/09 to 12/18 and had booked positions left open in that gap at the 12/18 price. "
+     "Those positions are now booked where each engine's own exit rule would have closed them. This lowered the four balances by $1,685 in total. Later entry sizes were not recomputed."),
+    ("12/31", "Delisted coins", "Paper positions in a delisted coin are settled at the last traded price by an hourly check. Two positions were settled (gemini_h3, roi8_fan)."),
+    ("12/31", "Uptime", "A paper engine whose process dies is restarted automatically, normally within a minute. It keeps its ledger."),
+    ("12/30", "Top-ups", "A topped-up engine whose settled balance, top-ups included, is above $2,000 at the daily close returns $1,000. A return is not counted as a loss."),
+    ("12/27 – 12/29", "New papers", "Chart-pattern match (family G): 12 engines that compare a coin's recent chart with past charts."),
+    ("12/22 – 12/30", "New papers", "Rule variants of running engines: tighter stop with a profit lock, late-chase filter, wide-range filter, pause after a drawdown, $25 cap, and exits on a fixed stop, target or time limit (family H)."),
+    ("12/25 – 12/30", "New papers", "Nine variants of the big-win model engines (family F): more trades, other slot counts, position replacement, and an extra re-alignment entry."),
+    ("12/18", "Funding", "Exchange funding is booked on paper positions when they close. Holding time before 12/18 carries no funding."),
+]
 PAGES["research"] = console("research", "Research Lab", "Engine-in-the-loop re-simulations and their verdicts.",
     h("Research Lab", "Every proposed rule is re-simulated with the engine's own code in the loop, on a copy. Ledger replays that just delete trades are not accepted: "
-      "they ignore the slot each blocked trade frees.", "dated research notes · 12/13 – 12/14 · not live data") +
+      "they ignore the slot each blocked trade frees.", "dated research notes · 12/13 – 12/31 · not live data") +
+    '<section class="card"><div class="card-h"><h2>What changed · 12/18 – 12/31</h2><span class="mut small">dated notes, not live data</span></div>'
+    '<div class="tw"><table class="t cards"><thead><tr><th>Date</th><th>Area</th><th>Change</th></tr></thead><tbody>' +
+    "".join(f'<tr><td class="first">{a}</td><td data-l="Area">{b}</td><td data-l="Change">{c}</td></tr>' for a, b, c in CHANGES) +
+    '</tbody></table></div><p class="mut small">New papers are experiments, not picks. Each starts at $1,000, and most have run for less than two weeks.</p></section>'
     '<section class="card"><div class="card-h"><h2>Re-sims run 12/13 – 12/14</h2><span class="mut small">8 runs · dated notes, not live data</span></div>'
     '<p class="mut small">Each row is the window, the result, and whether that change is in production. A change ships only if it is better on most engines it would apply to.</p>'
     '<div class="tw"><table class="t cards"><thead><tr><th>Engine</th><th>Change tested</th><th>Window</th><th>Result</th><th>In production</th></tr></thead><tbody>' +
@@ -391,13 +406,13 @@ PAGES["risk"] = console("risk", "Risk & Brakes", "Stops, size brakes, floors and
 
 # ------------------------------------------------------------------ methodology (new)
 PAGES["methodology"] = console("methodology", "Methodology", "How SignalQuant counts positions, ROE, balances, big wins and re-simulations.",
-    h("Methodology", "How every number on this site is counted, and what it leaves out.", "definitions · updated 12/15") +
+    h("Methodology", "How every number on this site is counted, and what it leaves out.", "definitions · updated 12/31") +
     '<section class="card" id="numbers"><h2>Numbers</h2><div class="tw"><table class="t"><tbody>'
     '<tr><td><b>Position</b></td><td>One entry of one coin and side. Partial closes of that entry (a half taken early, the rest trailed) are summed into one position and count as one win or one loss.</td></tr>'
     '<tr><td><b>ROE</b></td><td>Position P&amp;L ÷ the margin it used, in %. Leverage is therefore included: a 2% move at 25× is 50% ROE.</td></tr>'
     '<tr><td><b>Big win</b></td><td>A position closed at +500% ROE or more. One card on the intro uses +1,000% and says so.</td></tr>'
     '<tr><td><b>Balance</b></td><td>Equity minus automatic top-ups. Every paper engine starts at $1,000; when it falls below $100 it is topped up with $1,000 and the top-up is excluded from its balance.</td></tr>'
-    '<tr><td><b>Costs</b></td><td>Taker fees are booked on entry and exit. Stops fill with realistic overshoot taken from 1-minute wicks. Funding is not booked on paper, and adding it is not scheduled.</td></tr>'
+    '<tr><td><b>Costs</b></td><td>Taker fees are booked on entry and exit. Stops fill with realistic overshoot taken from 1-minute wicks. Funding is booked when a position closes, since 12/18.</td></tr>'
     '<tr><td><b>Entries / day</b></td><td>Positions opened over the last 7 days ÷ 7 (or ÷ days running if younger).</td></tr>'
     '<tr><td><b>Days and times</b></td><td>UTC. A day on the tables is a UTC date (00:00–24:00 UTC).</td></tr>'
     '<tr><td><b>Engine counts</b></td><td>The dataset behind the long/short findings has 36 engines that ran in Oct–Dec. The console counts every paper engine that has a ledger, including stopped originals and copies, and says how many are running.</td></tr>'
@@ -409,14 +424,16 @@ PAGES["methodology"] = console("methodology", "Methodology", "How SignalQuant co
     '<tr><td><b>C</b></td><td>Partial take-profit, then a trailing stop and a time limit.</td></tr>'
     '<tr><td><b>D</b></td><td>rev4\'s own exits: price stop, 1-hour EMA20/50, 48-hour and range end, trail, flip.</td></tr>'
     '<tr><td><b>E</b></td><td>3R trail (since 12/14): R = 2× the 1-hour ATR; stop 1R, half off at +1.5R, runner trails 3R on longs and 1R on shorts; hard stop kept.</td></tr>'
-    '<tr><td><b>F</b></td><td>Big-win model (since 12/22): eight papers that trade only the signals a weekly-refit model rates most likely to reach +500% ROE. Each has its own exit (5-minute 4-EMA, EMA20, EMA50, 48-hour hold or an 8% pullback) and a stop at −125% or −250% ROE; see each engine\'s page. These eight book funding when a position closes.</td></tr>'
+    '<tr><td><b>F</b></td><td>Big-win model (since 12/22): eight papers and their variants that trade only the signals a weekly-refit model rates most likely to reach +500% ROE. Each has its own exit (5-minute 4-EMA, EMA20, EMA50, 48-hour hold or an 8% pullback) and a stop at −125% or −250% ROE; see each engine\'s page. </td></tr>'
+    '<tr><td><b>G</b></td><td>Chart-pattern match (since 12/27): compares a coin\'s recent chart with past charts. Most exit at a fixed target, a −300% ROE stop or after 24 hours; the EMA versions exit with the 5-minute alignment, and one follows the exits of the engine it copies.</td></tr>'
+    '<tr><td><b>H</b></td><td>A fixed stop plus a fixed target, a trail or a time limit of 24 to 48 hours. Most of these take their signals from another engine or from the trend list.</td></tr>'
     '</tbody></table></div><p class="mut small">The family list is kept by hand: it was set on 12/15 from each engine\'s last 7 days of exit reasons and is updated when an engine\'s exit rule changes. '
-    'A new engine shows as Unclassified until it is added. Records include results earned under earlier exits.</p></section>'
+    'A new engine is not published until it has a family and a description. Records include results earned under earlier exits.</p></section>'
     '<section class="card"><h2>Brakes, floor and top-up</h2><div class="tw"><table class="t"><thead><tr><th>Rule</th><th>Trigger</th><th>Effect</th><th>Ends</th></tr></thead><tbody>'
     '<tr><td><b>4-step size cut</b></td><td>3 / 4 / 5 / 6 stops within 12 hours</td><td>New entries at 80 / 60 / 40 / 20% of normal size; slots stay open</td><td>6 hours after the stop that set the step</td></tr>'
     '<tr><td><b>Soft cut</b> (hunter, winfollow and a few others)</td><td>Stop cluster</td><td>Entry share 2.5% → 1.5% → 1.0%</td><td>Hours after the trigger</td></tr>'
     '<tr><td><b>$400 floor</b></td><td>Balance below $400</td><td>$20 per entry, at most 3 slots</td><td>Next entry after the balance is back at $400</td></tr>'
-    '<tr><td><b>Top-up</b></td><td>Balance below $100 at the hourly check</td><td>+$1,000, recorded and excluded from the balance</td><td>—</td></tr>'
+    '<tr><td><b>Top-up</b></td><td>Balance below $100 at the hourly check</td><td>+$1,000, recorded and excluded from the balance</td><td>Returned $1,000 at a time when the settled balance, top-ups included, is above $2,000 at the daily close</td></tr>'
     '<tr><td><b>Hard stop</b></td><td>Per engine (ROE −100% to −250%, or a price stop)</td><td>Closes the position on a 1-minute wick</td><td>—</td></tr>'
     '</tbody></table></div><p class="mut small">Brakes are switched on per engine only where a re-sim showed they help; current state per engine is on <a href="risk.html">Risk &amp; Brakes</a>.</p></section>'
     '<section class="card"><h2>Re-simulation, not replay</h2><p class="mut">A ledger replay deletes trades a new rule would have blocked, but keeps every other trade as it was. That ignores the slot each blocked trade frees and the later entries that slot would have taken. '
